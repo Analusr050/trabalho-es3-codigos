@@ -1,23 +1,24 @@
 # Trabalho Prático de Testes — Relatório Consolidado
 
-**Projeto:** `arrow` — biblioteca Python para datas e horários
-**Etapas reunidas:** 2 (pirâmide de testes), 3 (cobertura C0/C1), 4 (métricas de projeto), 5 (leitura qualitativa) e 6 (testabilidade)
-**Data:** 9 de dezembro de 2026
-**Ambiente de medição:** Python 3.14.10 · arrow 1.4.0 · pytest 9.2.0
+**Projeto:** `arrow` — biblioteca Python para datas e horários  
+**Etapas reunidas:** 2 (pirâmide de testes), 3 (cobertura C0/C1), 4 (métricas de projeto), 5 (leitura qualitativa), 6 (testabilidade) e 7 (novos testes)  
+**Data:** 10 de dezembro de 2026  
+**Ambiente de medição:** Python 3.12.3 · arrow 1.4.0 · pytest 9.2.0
 
 ## Visão geral dos resultados
 
 | Etapa | Entrega | Resultado principal |
 |---|---|---|
-| 2 | Classificação na pirâmide | 708 métodos: 587 de unidade (82,9 %), 69 de integração (9,7 %) e 52 de sistema (7,3 %) |
-| 3 | Cobertura de comandos e branches | 1.902 testes; C0 99,91 %, C1 100 % e cobertura combinada 99,93 % |
+| 2 | Classificação na pirâmide | 669 métodos: 548 de unidade (81,9 %), 69 de integração (10,3 %) e 52 de sistema (7,8 %) |
+| 3 | Cobertura de comandos e branches | 1.865 testes; C0 99,91 %, C1 100 % e cobertura combinada 99,93 % |
 | 4 | LCOM, CBO e complexidade ciclomática | 93 classes e 146 métodos; CC média 3,84 e máxima 43; `Arrow` com LCOM1 616 e CBO 16 |
-| 5 | Leitura qualitativa de 18 testes | 1.212 casos executados; FIRST com ressalvas de repetibilidade; 4 testes usam dublês |
+| 5 | Leitura qualitativa de 18 testes | 1.214 casos executados; FIRST com ressalvas de repetibilidade; 4 testes usam dublês |
 | 6 | Diagnóstico de testabilidade | Proposta de injeção de `Clock` em `Arrow.now`/`Arrow.utcnow` e teste determinístico |
+| 7 | Contribuição com novos testes | 8 testes determinísticos para `now`/`utcnow`; 1.873 testes aprovados e cobertura inalterada (99,91 % C0, 100 % C1) |
 
 ## Organização deste documento
 
-Os capítulos a seguir reproduzem integralmente os relatórios produzidos para as Etapas 2 a 6. Cada
+Os capítulos a seguir reproduzem integralmente os relatórios produzidos para as Etapas 2 a 7. Cada
 etapa começa em uma nova página e mantém as tabelas, os trechos de código e as referências de
 arquivo e linha dos documentos originais. Os artefatos de apoio (CSVs de métricas, script do
 analisador e relatórios HTML/XML de cobertura) permanecem no diretório `arrow/`.
@@ -54,17 +55,22 @@ Contagem por **métodos de teste** (cada método parametrizado pode gerar vária
 exemplo, os testes de fuso são parametrizados sobre centenas de zonas, o que amplia bastante o
 número executado pelo pytest).
 
+**Versão de referência:** as contagens desta etapa foram feitas sobre o código da versão **1.4.0**
+(commit `2c1f518`), que é a versão fixada para o trabalho. Uma versão anterior deste relatório
+trazia 708 métodos; a diferença de 39 vinha de testes de locale que existem apenas na branch
+`master`, posterior à 1.4.0, e não no código analisado.
+
 | Arquivo | Unidade | Integração | Sistema | Total |
 |---|---:|---:|---:|---:|
 | `tests/test_api.py` | 3 | 1 | 0 | 4 |
 | `tests/test_arrow.py` | 165 | 60 | 0 | 225 |
 | `tests/test_factory.py` | 0 | 0 | 49 | 49 |
 | `tests/test_formatter.py` | 25 | 1 | 0 | 26 |
-| `tests/test_locales.py` | 270 | 1 | 3 | 274 |
+| `tests/test_locales.py` | 231 | 1 | 3 | 235 |
 | `tests/test_parser.py` | 119 | 6 | 0 | 125 |
 | `tests/test_util.py` | 5 | 0 | 0 | 5 |
-| **Total** | **587** | **69** | **52** | **708** |
-| **Proporção** | **82,9 %** | **9,7 %** | **7,3 %** | 100 % |
+| **Total** | **548** | **69** | **52** | **669** |
+| **Proporção** | **81,9 %** | **10,3 %** | **7,8 %** | 100 % |
 
 A base é larga e concentra a maior parte dos testes em unidades, o que é coerente com uma
 biblioteca de utilitários: a maior parte dos comportamentos é determinística e testável sem
@@ -125,7 +131,7 @@ infraestrutura. O topo é pequeno porque “sistema” aqui significa apenas o f
 
 | Classe | Testes | Nível | Justificativa |
 |---|---:|---|---|
-| 79 classes `Test<Idioma>Locale` (English, Portuguese, Russian, Czech, Thai, ...) | 267 | Unidade | Cada classe testa **um** locale isoladamente (`describe`, `_format_timeframe`, `_format_relative`, plurais, meses, dias). |
+| 67 classes `Test<Idioma>Locale` (English, Portuguese, Russian, Czech, Thai, ...) | 228 | Unidade | Cada classe testa **um** locale isoladamente (`describe`, `_format_timeframe`, `_format_relative`, plurais, meses, dias). |
 | `TestModule.test_get_locale`, `test_get_locale_by_class_name`, `test_locales` | 3 | Unidade | Funções do módulo `locales`, com o mapa de locales substituído por dublês. |
 | `TestCustomLocale.test_custom_locale_subclass` | 1 | Integração | Registro e resolução de um locale customizado no mapa real (`Locale` + `get_locale`). |
 | `TestLocaleValidation` (3 métodos) | 3 | Sistema | Varre **todos** os locales do sistema e valida integridade global (tamanhos de listas, entradas vazias, nomes duplicados). Falha aqui indica inconsistência do catálogo como um todo. |
@@ -183,11 +189,11 @@ infraestrutura. O topo é pequeno porque “sistema” aqui significa apenas o f
 ## 5. Leitura da pirâmide
 
 ```
-        /\        Sistema     52  ( 7,3 %)  fluxo da API pública e validação global
+        /\        Sistema     52  ( 7,8 %)  fluxo da API pública e validação global
        /  \
-      /----\      Integração  69  ( 9,7 %)  Arrow↔locales, Parser↔Formatter, tz DB, libs externas
+      /----\      Integração  69  (10,3 %)  Arrow↔locales, Parser↔Formatter, tz DB, libs externas
      /      \
-    /--------\    Unidade    587  (82,9 %)  classes e funções isoladas
+    /--------\    Unidade    548  (81,9 %)  classes e funções isoladas
 ```
 
 - A distribuição tem **base larga**, como recomenda a pirâmide: a maioria dos defeitos pode ser
@@ -221,8 +227,7 @@ executada sobre a suíte completa em `tests/`.
 - **Configuração já existente no projeto** (`tox.ini`, seção `[pytest]`):
 
   ```ini
-  addopts = -v --cov-branch --cov=arrow --cov-fail-under=99 \
-            --cov-report=term-missing --cov-report=xml --junitxml=junit.xml
+  addopts = -v --cov-branch --cov=arrow --cov-fail-under=99 --cov-report=term-missing --cov-report=xml --junitxml=junit.xml -o junit_family=legacy
   ```
 
   Ou seja, o projeto já roda em modo **branch** (`--cov-branch`), mede apenas o pacote `arrow`
@@ -230,41 +235,47 @@ executada sobre a suíte completa em `tests/`.
   (`--cov-fail-under=99`). O CI (`.github/workflows/continuous_integration.yml`) envia
   `coverage.xml` ao Codecov.
 
-- **Ambiente usado:** Python 3.14.10, `arrow 1.4.0`, `pytest 9.2.0`, em um virtualenv local
-  (`.venv`, já ignorado pelo `.gitignore`).
+- **Ambiente usado:** Python 3.12.3, `arrow 1.4.0`, `pytest 9.2.0`, em um virtualenv local
+  (`.venv`, fora do repositório do Arrow). O registro completo (interpretador, commit, pacotes e
+  SHA-256 dos arquivos analisados) está em `analise/ambiente.txt`.
 
 ## 2. Como reproduzir
 
 ```bash
-cd arrow
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements/requirements-tests.txt .
-.venv/bin/python -m pytest \
+.venv/bin/python -m pip install -e "arrow[test]"
+cd arrow
+COVERAGE_FILE=../analise/.coverage ../.venv/bin/python -m pytest -v \
+    -o addopts="" --cov-branch --cov=arrow --cov-fail-under=99 \
     --cov-report=term-missing \
-    --cov-report=json:coverage.json \
-    --cov-report=html:htmlcov
+    --cov-report=xml:../analise/cobertura.xml \
+    --cov-report=json:../analise/coverage.json \
+    -o junit_family=legacy --junitxml=../analise/resultados.xml 2>&1 \
+    | tee ../analise/suite.log
 ```
 
-O comando usa automaticamente o `addopts` do `tox.ini`; os relatórios são gerados em
-`coverage.xml` (XML/Codecov), `coverage.json` (dados brutos), `htmlcov/` (HTML navegável) e
-`junit.xml` (resultados). O termo exibe a tabela com as colunas `Stmts`, `Miss`, `Branch` e
-`BrPart`.
+O `-o addopts=""` desativa o `addopts` do `tox.ini` para que os relatórios não sobrescrevam
+arquivos do clone do Arrow; as mesmas opções são passadas explicitamente. Os artefatos ficam em
+`trabalho-es3/analise/`: `suite.log` (saída completa, um teste por linha), `resultados.xml`
+(JUnit), `cobertura.xml` (Cobertura/Codecov), `coverage.json` (dados brutos), `.coverage` (base do
+coverage.py) e `cobertura-classes.csv` (C0 por classe, gerado por `scripts/cobertura_classe.py`).
+O termo exibe a tabela com as colunas `Stmts`, `Miss`, `Branch` e `BrPart`.
 
 ## 3. Resultado da execução
 
 | Métrica | Resultado |
 |---|---|
-| Testes executados | **1902 passed** (0 failed, 0 skipped) |
-| Tempo | 5,89 s |
+| Testes executados | **1865 passed** (0 failed, 0 skipped) |
+| Tempo | 43,76 s |
 | Avisos | 1 (`DeprecationWarning` de `dateutil.zoneinfo` em `tests/utils.py`) |
-| Cobertura de comandos (**C0**) | **99,91 %** (2288 de 2290 comandos) |
+| Cobertura de comandos (**C0**) | **99,91 %** (2313 de 2315 comandos) |
 | Cobertura de branches (**C1**) | **100,00 %** (692 de 692 branches) |
 | Cobertura combinada (coverage.py) | **99,93 %** |
 | Limite mínimo configurado | 99 % — **atingido** |
 
 ### C0 × C1
 
-- **C0 (comandos/instruções):** `(2288 / 2290) × 100 = 99,91 %`. Apenas 2 comandos nunca foram
+- **C0 (comandos/instruções):** `(2313 / 2315) × 100 = 99,91 %`. Apenas 2 comandos nunca foram
   executados.
 - **C1 (branches):** `(692 / 692) × 100 = 100 %`. Todas as decisões (`if`/`try`/laços) tiveram os
   dois caminhos exercitados; `BrPart = 0` (nenhum branch parcialmente coberto).
@@ -280,14 +291,14 @@ O comando usa automaticamente o `addopts` do `tox.ini`; os relatórios são gera
 | `arrow/__init__.py` | 7 | 0 | 100,00 % | 0 | 0 | 100,00 % |
 | `arrow/_version.py` | 1 | 0 | 100,00 % | 0 | 0 | 100,00 % |
 | `arrow/api.py` | 20 | 0 | 100,00 % | 0 | 0 | 100,00 % |
-| `arrow/arrow.py` | 560 | 0 | 100,00 % | 240 | 0 | 100,00 % |
+| `arrow/arrow.py` | 563 | 0 | 100,00 % | 240 | 0 | 100,00 % |
 | `arrow/constants.py` | 12 | 0 | 100,00 % | 0 | 0 | 100,00 % |
-| `arrow/factory.py` | 79 | 0 | 100,00 % | 50 | 0 | 100,00 % |
-| `arrow/formatter.py` | 100 | 0 | 100,00 % | 70 | 0 | 100,00 % |
-| `arrow/locales.py` | 1172 | 0 | 100,00 % | 176 | 0 | 100,00 % |
-| `arrow/parser.py` | 294 | 2 | 99,32 % | 134 | 0 | 100,00 % |
+| `arrow/factory.py` | 80 | 0 | 100,00 % | 50 | 0 | 100,00 % |
+| `arrow/formatter.py` | 101 | 0 | 100,00 % | 70 | 0 | 100,00 % |
+| `arrow/locales.py` | 1176 | 0 | 100,00 % | 176 | 0 | 100,00 % |
+| `arrow/parser.py` | 310 | 2 | 99,35 % | 134 | 0 | 100,00 % |
 | `arrow/util.py` | 45 | 0 | 100,00 % | 22 | 0 | 100,00 % |
-| **TOTAL** | **2290** | **2** | **99,91 %** | **692** | **0** | **100,00 %** |
+| **TOTAL** | **2315** | **2** | **99,91 %** | **692** | **0** | **100,00 %** |
 
 ## 5. Comandos não cobertos
 
@@ -301,15 +312,16 @@ except ImportError:
 ```
 
 **Motivo:** é o *fallback* para Python < 3.9, quando `zoneinfo` ainda não fazia parte da biblioteca
-padrão. No Python 3.14 usado na medição, o `import` da linha 27 sempre funciona, então o `except`
+padrão. No Python 3.12 usado na medição, o `import` da linha 27 sempre funciona, então o `except`
 nunca é executado. O trecho é legítimo e necessário: o projeto declara suporte a Python ≥ 3.8
 (`requires-python = ">=3.8"` e `envlist` do tox com `py38`), e em Python 3.8 essas linhas seriam
 cobertas. Não é, portanto, código morto nem uma falha de teste.
 
 Além disso, o relatório contabiliza **159 linhas excluídas** (`excluded_lines`) por decisão de
 configuração/`# pragma: no cover`: sobrecargas de tipagem (`@overload` com corpo `...`) em
-`api.py` e blocos defensivos específicos de plataforma em `arrow.py`/`constants.py`. Essas linhas
-não entram no denominador de C0/C1.
+`api.py` (50 linhas), `factory.py` (47) e `parser.py` (54), além de blocos defensivos específicos
+de plataforma em `arrow.py` (5) e `constants.py` (3). Essas linhas não entram no denominador de
+C0/C1.
 
 ## 6. Leitura dos resultados
 
@@ -319,9 +331,9 @@ não entram no denominador de C0/C1.
 - O projeto já **impõe 99 %** como porta de qualidade no `tox.ini`; a execução passou com folga.
 - **Limitação:** cobertura alta não mede a qualidade das asserções — um teste pode executar a linha
   sem verificar o resultado. A Etapa 2 (pirâmide) e a revisão dos testes complementam essa leitura.
-- **Limitação ambiental:** a medição foi feita apenas em Python 3.14. Nos demais interpretadores do
-  `envlist` (3.8–3.13), os números podem variar pontualmente por causa de ramos específicos de
-  versão (como o `fallback` de `zoneinfo`); o CI do projeto executa a matriz completa.
+- **Limitação ambiental:** a medição foi feita apenas em Python 3.12. Nos demais interpretadores do
+  `envlist`, os números podem variar pontualmente por causa de ramos específicos de versão (como o
+  `fallback` de `zoneinfo`); o CI do projeto executa a matriz completa.
 
 ---
 
@@ -405,13 +417,30 @@ condições de compreensões e expressões condicionais (ternário). Interpreta�
 
 ## 3. Como reproduzir
 
-O analisador está em `metricas_projeto.py` e usa apenas a biblioteca padrão + `radon`:
+O analisador é o `metricas_projeto.py` do repositório do grupo
+([`Analusr050/trabalho-es3-codigos`](https://github.com/Analusr050/trabalho-es3-codigos),
+commit `79fc3a7`), copiado sem alterações para `scripts/metricas_projeto.py`. Ele usa apenas a
+biblioteca padrão + [`radon`](https://radon.readthedocs.io/) (versão registrada: 6.0.1).
 
 ```bash
-cd arrow
+cd trabalho-es3
 .venv/bin/python -m pip install radon
-.venv/bin/python metricas_projeto.py
+cd analise
+../.venv/bin/python ../scripts/metricas_projeto.py \
+    --src ../arrow/arrow \
+    --csv metricas_classes.csv \
+    --metodos metricas_metodos.csv
 ```
+
+A execução é feita de dentro de `analise/` porque o script grava `metricas_resumo.json` no
+diretório corrente; `--src ../arrow/arrow` aponta para o código fixado em 1.4.0, de modo que o
+clone do Arrow permaneça limpo.
+
+**Conferência da reprodução.** Os artefatos versionados no repositório do grupo foram gerados a
+partir da branch `master` (que tem 2 linhas a menos em `arrow/locales.py`). Reexecutando o mesmo
+script sobre a 1.4.0, o `metricas_resumo.json` sai **byte a byte idêntico**, e os dois CSVs são
+idênticos em todas as colunas exceto `linha` (deslocamento causado por essas 2 linhas). Ou seja,
+LCOM, CBO e CC são exatamente os mesmos nas duas versões.
 
 Saídas geradas:
 
@@ -420,6 +449,8 @@ Saídas geradas:
 | `metricas_classes.csv` | 93 classes com LCOM1/LCOM2/LCOM4, CBO, CC total/média/máxima, método mais complexo e lista de acoplamentos |
 | `metricas_metodos.csv` | 146 métodos com a CC individual |
 | `metricas_resumo.json` | versão JSON do resumo por classe |
+
+No repositório do grupo esses três arquivos ficam na raiz; neste trabalho foram para `analise/`.
 
 ## 4. Resultados gerais
 
@@ -528,7 +559,8 @@ Os demais métodos com CC entre 6 e 10 (17 métodos) e todos os 146 valores indi
 - **Sobrecargas excluídas:** `ArrowFactory.get` tem 4 stubs `@overload` e `Arrow.__sub__` tem 2;
   contá-los inflaria artificialmente o número de métodos e o LCOM. Apenas o corpo concreto de cada
   método foi analisado.
-- **Versão analisada:** código atual do repositório, Python 3.14.10.
+- **Versão analisada:** código da versão **1.4.0** (commit `2c1f518`); as métricas são estáticas
+  (AST), portanto independentes do interpretador usado.
 
 ---
 
@@ -540,8 +572,8 @@ segundo **Meszaros**.
 
 ## 1. Critério e composição da amostra
 
-**População:** 708 métodos de teste (1.902 casos coletados, por causa das parametrizações), em 7
-arquivos. A amostra tem **18 métodos (2,5 % da população)** e foi escolhida por
+**População:** 669 métodos de teste (1.865 casos coletados, por causa das parametrizações), em 7
+arquivos. A amostra tem **18 métodos (2,7 % da população)** e foi escolhida por
 **estratificação intencional**, não por sorteio:
 
 1. **Todos os arquivos de teste** estão representados.
@@ -554,7 +586,7 @@ arquivos. A amostra tem **18 métodos (2,5 % da população)** e foi escolhida p
 | Arquivo | Métodos na amostra | Níveis | Técnicas cobertas |
 |---|---:|---|---|
 | `test_util.py` | 2 | unidade | funções puras, exceções, `time.time()` |
-| `test_formatter.py` | 1 | integração | `parametrize` com 598 fusos |
+| `test_formatter.py` | 1 | integração | `parametrize` com 599 fusos |
 | `test_parser.py` | 5 | unidade / integração | stub, mock, cache, `parametrize` de fusos, parser+formatter, regressão |
 | `test_factory.py` | 2 | sistema | locale real, ISO, relógio real, regressão |
 | `test_arrow.py` | 3 | unidade / integração | granularidade, laço de 131 locales, DST/fusos |
@@ -562,9 +594,9 @@ arquivos. A amostra tem **18 métodos (2,5 % da população)** e foi escolhida p
 | `test_api.py` | 2 | unidade / integração | stub, subclasse real |
 
 A amostra **não permite inferência estatística** sobre a suíte; ela foi montada para cobrir a
-variedade de técnicas e riscos. Os 18 métodos executam **1.212 casos** (1.196 deles vindos de duas
-parametrizações de 598 fusos) e passaram em **1,02 s** sem cobertura (1,63 s com o plugin de
-cobertura) quando executados isoladamente.
+variedade de técnicas e riscos. Os 18 métodos executam **1.214 casos** (1.198 deles vindos de duas
+parametrizações de 599 fusos) e passaram em cerca de **2 s** quando executados isoladamente — o
+tempo absoluto varia com a máquina, por isso não é usado como evidência.
 
 ## 2. Convenção de contagem de asserções
 
@@ -582,10 +614,10 @@ cobertura) quando executados isoladamente.
 |---:|---|---|---|---:|---|
 | 1 | `TestUtil.test_next_weekday` (`test_util.py:10`) | Unidade | O próximo dia da semana após 1970-01-01 para cada valor de 0 a 6; rejeita 7 e -1 com `ValueError`. | 9 (7 `assert` + 2 `raises`) | Nenhum |
 | 2 | `TestUtil.test_is_timestamp` (`test_util.py:39`) | Unidade | Aceita inteiro, float e string numérica como timestamp; rejeita `True`/`False`, objeto arbitrário e string ISO. | 8 | Nenhum |
-| 3 | `TestFormatterFormatToken.test_timezone_formatter` (`test_formatter.py:130`) | Integração | Para cada um dos 598 fusos, formata `ZZZ` na data fixa 1986-02-14 e compara com `dt.tzname()`; como `ZZZ` também retorna `dt.tzname()`, o oráculo repete a implementação. | 1 / 598 | Nenhum (banco real de fusos) |
+| 3 | `TestFormatterFormatToken.test_timezone_formatter` (`test_formatter.py:130`) | Integração | Para cada um dos 599 fusos, formata `ZZZ` na data fixa 1986-02-14 e compara com `dt.tzname()`; como `ZZZ` também retorna `dt.tzname()`, o oráculo repete a implementação. | 1 / 599 | Nenhum (banco real de fusos) |
 | 4 | `TestDateTimeParser.test_parse_multiformat` (`test_parser.py:24`) | Unidade | `_parse_multiformat` tenta o primeiro formato (que lança `ParserError`) e retorna o resultado do segundo. | 2 (1 `assert` + 1 `raises`) | Stub em `DateTimeParser.parse`; objeto de retorno stub |
 | 5 | `TestDateTimeParser.test_parser_1_line_caching` (`test_parser.py:99`) | Unidade | Com `cache_size=1`, 100 chamadas ao mesmo formato geram 1 chamada real; alternar formatos gera 2 e depois 3; confere os argumentos. | 6 (300 chamadas ao mock) | Mock em `_generate_pattern_re` |
-| 6 | `TestDateTimeParserParse.test_parse_tz_name_zzz` (`test_parser.py:326`) | Integração | Para cada um dos 598 fusos, faz o parse de `"2013-01-01 <fuso>"` com `ZZZ`; rejeita três strings de offset que não são nomes de fuso. | 4 / 2.392 (1 `assert` + 3 `raises` por fuso) | Nenhum (banco real de fusos) |
+| 6 | `TestDateTimeParserParse.test_parse_tz_name_zzz` (`test_parser.py:326`) | Integração | Para cada um dos 599 fusos, faz o parse de `"2013-01-01 <fuso>"` com `ZZZ`; rejeita três strings de offset que não são nomes de fuso. | 4 / 2.396 (1 `assert` + 3 `raises` por fuso) | Nenhum (banco real de fusos) |
 | 7 | `TestDateTimeParserParse.test_parse_ddd_and_dddd_then_format` (`test_parser.py:645`) | Integração | Faz o parse de dias abreviados e completos e formata de volta para os 7 dias; regressão da issue #446 (parser → formatter). | 14 | Nenhum |
 | 8 | `TestFuzzInput.test_no_match_group` (`test_parser.py:1594`) | Unidade | Entrada de formato malformada deve lançar `ParserMatchError`, e não um erro interno de regex; regressão da issue #860. | 1 (`raises`) | Nenhum |
 | 9 | `TestGet.test_one_arg_iso_str` (`test_factory.py:206`) | Sistema | `factory.get(dt.isoformat())` reconstrói o `datetime` atual em UTC; compara com tolerância de 10 s. | 1 indireta (helper) | Nenhum (relógio real) |
@@ -601,34 +633,35 @@ cobertura) quando executados isoladamente.
 
 ## 4. Avaliação FIRST
 
-Legenda: ✅ atende · ⚠️ atende com ressalva · n/v não observável a partir do código.
+Legenda: **Sim** = atende; **Ressalva** = atende com ressalva; **Não verificável** = não é possível
+verificar pelo repositório.
 
 | # | F | I | R | S | T | Observação |
 |---:|---|---|---|---|---|---|
-| 1 | ✅ | ✅ | ✅ | ✅ | n/v | Puro e determinístico. |
-| 2 | ✅ | ✅ | ✅ | ✅ | n/v | Usa `time.time()`, mas a asserção é invariante ao valor. |
-| 3 | ✅ | ✅ | ✅ | ✅ | n/v | Oráculo tautológico: esperado e implementação usam `dt.tzname()`. |
-| 4 | ✅ | ✅ | ✅ | ✅ | n/v | Dublês isolam o parser. |
-| 5 | ✅ | ✅ | ✅ | ✅ | n/v | Cache testado com contadores de chamada. |
-| 6 | ✅ | ✅ | ✅ | ✅ | n/v | Esperado e resultado usam o mesmo `ZoneInfo` do banco real. |
-| 7 | ✅ | ✅ | ✅ | ✅ | n/v | Regressão #446; parser e formatter reais. |
-| 8 | ✅ | ✅ | ✅ | ✅ | n/v | Regressão #860; entrada fixa. |
-| 9 | ✅ | ✅ | ⚠️ | ✅ | n/v | Relógio real; tolerância de 10 s reduz o risco. |
-| 10 | ✅ | ✅ | ✅ | ✅ | n/v | Regressão #701; dados de locale no repositório. |
-| 11 | ✅ | ✅ | ✅ | ✅ | n/v | 59 asserções; ver ressalva de granularidade abaixo. |
-| 12 | ✅ | ✅ | ✅ | ✅ | n/v | 131 locales; dados estáticos. |
-| 13 | ✅ | ✅ | ⚠️ | ✅ | n/v | Regras históricas de DST dependem do `tzdata`. |
-| 14 | ✅ | ✅ | ✅ | ✅ | n/v | Locale inglês é dado fixo do projeto. |
-| 15 | ✅ | ✅ | ✅ | ✅ | n/v | Uso clássico de mock para verificar interação. |
-| 16 | ✅ | ✅ | ✅ | ✅ | n/v | Dados estáticos; porém falha pouco diagnóstica. |
-| 17 | ✅ | ✅ | ✅ | ✅ | n/v | Fachada isolada com stub. |
-| 18 | ✅ | ✅ | ✅ | ✅ | n/v | Subclasse real; não há dependência externa. |
+| 1 | Sim | Sim | Sim | Sim | Não verificável | Puro e determinístico. |
+| 2 | Sim | Sim | Sim | Sim | Não verificável | Usa `time.time()`, mas a asserção é invariante ao valor. |
+| 3 | Sim | Sim | Sim | Sim | Não verificável | Oráculo tautológico: esperado e implementação usam `dt.tzname()`. |
+| 4 | Sim | Sim | Sim | Sim | Não verificável | Dublês isolam o parser. |
+| 5 | Sim | Sim | Sim | Sim | Não verificável | Cache testado com contadores de chamada. |
+| 6 | Sim | Sim | Sim | Sim | Não verificável | Esperado e resultado usam o mesmo `ZoneInfo` do banco real. |
+| 7 | Sim | Sim | Sim | Sim | Não verificável | Regressão #446; parser e formatter reais. |
+| 8 | Sim | Sim | Sim | Sim | Não verificável | Regressão #860; entrada fixa. |
+| 9 | Sim | Sim | Ressalva | Sim | Não verificável | Relógio real; tolerância de 10 s reduz o risco. |
+| 10 | Sim | Sim | Sim | Sim | Não verificável | Regressão #701; dados de locale no repositório. |
+| 11 | Sim | Sim | Sim | Sim | Não verificável | 59 asserções; ver ressalva de granularidade abaixo. |
+| 12 | Sim | Sim | Sim | Sim | Não verificável | 131 locales; dados estáticos. |
+| 13 | Sim | Sim | Ressalva | Sim | Não verificável | Regras históricas de DST dependem do `tzdata`. |
+| 14 | Sim | Sim | Sim | Sim | Não verificável | Locale inglês é dado fixo do projeto. |
+| 15 | Sim | Sim | Sim | Sim | Não verificável | Uso clássico de mock para verificar interação. |
+| 16 | Sim | Sim | Sim | Sim | Não verificável | Dados estáticos; porém falha pouco diagnóstica. |
+| 17 | Sim | Sim | Sim | Sim | Não verificável | Fachada isolada com stub. |
+| 18 | Sim | Sim | Sim | Sim | Não verificável | Subclasse real; não há dependência externa. |
 
 ### 4.1 F – Fast
 
-Todos os 18 métodos são rápidos: a amostra inteira, com **1.212 casos**, executou em **1,02 s**
-sem cobertura (1,63 s com o plugin). Mesmo os dois testes parametrizados sobre 598 fusos não
-comprometem a velocidade da suíte completa (5,89 s na Etapa 3).
+Todos os 18 métodos são rápidos: a amostra inteira, com **1.214 casos**, executou em cerca de
+**2 s**. Mesmo os dois testes parametrizados sobre 599 fusos não comprometem a velocidade da suíte
+completa (43,76 s na Etapa 3).
 
 ### 4.2 I – Isolated / Independent
 
@@ -639,15 +672,62 @@ teste de cache reatribui `self.parser` apenas na instância do teste.
 
 ### 4.3 R – Repeatable
 
-Dois testes têm repetibilidade **condicionada ao ambiente**:
+**Critério aplicado:** um teste é repetível quando produz o mesmo resultado em qualquer execução,
+máquina e momento, sem depender de estado externo mutável. **Ressalva** não significa que o teste
+não pôde ser executado: os dois casos abaixo rodaram e passaram. Significa que a garantia de
+repetibilidade não vem do desenho do teste, e sim de o código estar correto no ambiente atual.
 
-- **#9:** usa `datetime.now(timezone.utc)` e aceita diferença de até 10 s; é repetível na prática,
-  mas depende do relógio da máquina.
-- **#13:** usa regras históricas de DST de cinco fusos; se o `tzdata` mudar regras passadas, o
-  resultado pode divergir. O projeto inclui `tzdata`, mas **sem versão fixada** em
-  `requirements/requirements.txt`, o que enfraquece a repetibilidade estrita.
+- **#9 — a entrada não é fixa.**
 
-Os testes #3 e #6 usam 598 fusos reais, mas o valor esperado é derivado do mesmo `ZoneInfo` usado
+  ```python
+  dt = datetime.now(timezone.utc)
+  assert_datetime_equality(self.factory.get(dt.isoformat()), dt)
+  ```
+
+  A referência é o próprio `dt` que entrou, então a diferença esperada é zero; o problema é que a
+  **entrada muda a cada execução**. Um defeito restrito a certos valores (um microssegundo
+  específico, uma data de fronteira) pode passar em uma rodada e falhar em outra, porque o caso
+  exercitado é escolhido pelo relógio. Além disso, a tolerância de 10 s de
+  `assert_datetime_equality` aceitaria um erro de até 9 s sem falhar — o oráculo é mais fraco que
+  uma igualdade exata.
+
+- **#13 — o esperado depende de dado externo versionado.**
+
+  ```python
+  new_york = arrow.Arrow(2017, 3, 12, 1, 30, tzinfo="America/New_York")
+  assert new_york.shift(hours=+1) == arrow.Arrow(2017, 3, 12, 3, 30, tzinfo="America/New_York")
+  ```
+
+  A entrada é fixa, mas o valor esperado (`03:30`) só vale se o banco de fusos disser que Nova
+  York pulou de 02:00 para 03:00 naquele dia. Esse banco é dado externo e versionado
+  (IANA/tzdata): se a versão do ambiente alterar uma regra histórica, o mesmo código produz outro
+  resultado. O projeto declara `tzdata` **sem versão fixada** em `requirements/requirements.txt`,
+  o que enfraquece a repetibilidade entre ambientes.
+
+#### Verificação experimental das duas ressalvas
+
+As duas foram medidas; nenhum código foi alterado.
+
+| Verificação | Método | Resultado |
+|---|---|---|
+| #9 e #13 são estáveis na prática | 20 execuções seguidas dos dois testes | 20/20 aprovados, 0 falhas |
+| #9 não depende do fuso da máquina | `TZ` = UTC, Asia/Tokyo, America/Sao_Paulo, Europe/Lisbon | 4/4 aprovados |
+| #9 aceita igualdade exata | 2.000 instantes aleatórios com microssegundos, `arrow.get(dt.isoformat()) == dt` | 0 divergências |
+| #13 depende do banco de fusos? | offsets das 5 zonas/datas com o banco do sistema (2025b) e com o pacote pip (2026.6) | idênticos nos 5 casos |
+
+```bash
+for i in $(seq 1 20); do ../.venv/bin/python -m pytest -q -o addopts="" --no-cov \
+  tests/test_factory.py::TestGet::test_one_arg_iso_str \
+  tests/test_arrow.py::TestArrowShift::test_shift_positive_imaginary; done
+```
+
+**Leitura:** a ressalva do #9 é de **desenho** — entrada não fixada mais tolerância — e a correção
+seria de uma linha: comparar com o `dt` capturado em vez de usar o helper com tolerância. A do #13
+é de **dado externo**: hoje não se materializa (os dois bancos concordam nos cinco casos), mas só
+um pin de versão no ambiente de teste a elimina por completo. Nenhuma das duas foi aplicada: as
+marcas **Ressalva** descrevem o código 1.4.0 analisado, e continuam válidas.
+
+Os testes #3 e #6 usam 599 fusos reais, mas o valor esperado é derivado do mesmo `ZoneInfo` usado
 pelo código; a lista é filtrada para zonas disponíveis em `zoneinfo`, então a repetibilidade é
 boa, ainda que dependa da presença das zonas no ambiente. Os demais testes são determinísticos:
 datas fixas, dados de locale versionados no repositório e dublês.
@@ -660,7 +740,7 @@ Todos têm oráculo automático: `assert`, `pytest.raises` ou asserção de inte
 ### 4.5 T – Timely
 
 **Não é possível verificar pelo repositório** quando cada teste foi escrito em relação ao código.
-Por isso a coluna está como `n/v`. Há evidência de manutenção oportuna em três regressões:
+Por isso a coluna está como **Não verificável**. Há evidência de manutenção oportuna em três regressões:
 **#7** (issue #446), **#8** (issue #860) e **#10** (issue #701), cujos comentários indicam que o
 teste foi criado para cobrir um defeito já conhecido. Isso é qualidade de regressão, mas não prova
 prática test-first.
@@ -691,7 +771,7 @@ herdando o comportamento verdadeiro, usada para verificar se a fábrica respeita
 Quatorze dos 18 testes não usam dublês. Eles lidam com dependências externas usando **objetos
 reais e dados versionados**:
 
-- **Banco de fusos:** #3, #6 e #13 usam `zoneinfo`/`tzdata` reais (598 zonas nos testes
+- **Banco de fusos:** #3, #6 e #13 usam `zoneinfo`/`tzdata` reais (599 zonas nos testes
   parametrizados). Não há mock de fuso, o que dá confiança à integração; #13 é o único que
   compara tempos de parede fixos em transições históricas e, por isso, depende mais diretamente
   da versão do banco.
@@ -714,9 +794,11 @@ reais e dados versionados**:
 
 **Pontos de atenção**
 
-- **Repetibilidade (R):** o teste #13 depende de regras históricas de `tzdata` sem versão fixada;
-  para reprodutibilidade estrita, convém fixar a versão no ambiente de teste ou documentar a
-  versão usada no relatório.
+- **Repetibilidade (R):** #9 usa o relógio real como entrada e aceita 10 s de tolerância; #13
+  depende de regras históricas de `tzdata` sem versão fixada. A verificação em 4.3 mostra que
+  ambas passaram em 20/20 execuções, mas a garantia não vem do desenho do teste; para
+  reprodutibilidade estrita, convém fixar a versão do banco no ambiente de teste e trocar a
+  asserção do #9 por igualdade exata.
 - **Oráculo fraco:** o teste #3 compara `_format_token(dt, "ZZZ")` com `dt.tzname()`, mas a
   própria implementação de `ZZZ` é `return dt.tzname()`. O teste detecta mudanças de
   implementação, porém não valida se a abreviação retornada está correta; ele apenas confirma que
@@ -750,7 +832,7 @@ reais e dados versionados**:
 
 ```bash
 cd arrow
-.venv/bin/python -m pytest -q -p no:cacheprovider --no-cov \
+../.venv/bin/python -m pytest -q -p no:cacheprovider --no-cov \
   tests/test_util.py::TestUtil::test_next_weekday \
   tests/test_util.py::TestUtil::test_is_timestamp \
   tests/test_formatter.py::TestFormatterFormatToken::test_timezone_formatter \
@@ -771,7 +853,7 @@ cd arrow
   tests/test_api.py::TestModule::test_factory
 ```
 
-Resultado observado: **1.212 passed em 1,02 s**. O `--no-cov` é necessário porque o
+Resultado observado: **1.214 passed em cerca de 2 s**. O `--no-cov` é necessário porque o
 `--cov-fail-under=99` do `tox.ini` é intencionalmente incompatível com a execução de um
 subconjunto: sem ele, o pytest reportaria cobertura abaixo do limite e retornaria código de falha
 de cobertura, embora todos os testes tenham passado. Para a medição de cobertura, deve-se rodar a
@@ -797,6 +879,31 @@ dificuldade de `now`/`utcnow` é de **seam** (ponto de substituição), não de 
 `ArrowFactory.get` (CC 28) seria outro candidato, mas seu acoplamento inclui parser, locales e
 relógio; a injeção do relógio é uma melhoria menor e um pré-requisito para testá-lo de forma
 determinística.
+
+### Reconciliação com o plano de trabalho
+
+A divisão de tarefas do grupo
+(`divisao_de_tarefas_trabalho_arrow.pdf`, Etapa 6, Integrante 1) indicava `Arrow.humanize`. A unidade
+efetivamente analisada é `Arrow.now()`/`Arrow.utcnow()`, mas o acoplamento temporal apontado no
+plano continua coberto: `humanize` também lê o relógio diretamente quando `other` não é informado
+(`arrow/arrow.py:1164-1166`):
+
+```python
+if other is None:
+    utc = dt_datetime.now(timezone.utc).replace(tzinfo=timezone.utc)
+    dt = utc.astimezone(self._datetime.tzinfo)
+```
+
+A diferença de escopo é justificada por onde a dependência está concentrada:
+
+- em `humanize`, a leitura do relógio ocorre em **um único ramo** (o `other is None`); o restante
+do método opera sobre `self._datetime` e sobre o argumento `other`, que os testes já podem fixar;
+- em `now`/`utcnow`, a leitura do relógio **é** o método inteiro, e é dela que
+  `ArrowFactory.now()`/`utcnow()` e os testes de sistema herdam a tolerância de 10 s.
+
+Por isso o seam foi proposto onde a dependência é total. Com o relógio injetável, `humanize` passa
+a poder usar o mesmo mecanismo (`Arrow.now(clock=...)`/`utcnow(clock=...)`) em vez da chamada
+direta, o que estende o ganho sem introduzir um segundo mecanismo de injeção.
 
 ### Evidência nos testes atuais
 
@@ -1103,6 +1210,9 @@ determinístico, pois o instante e o fuso são explícitos.
 - O fuso local padrão de `now()` continua dependendo do ambiente; para testá-lo de forma
   totalmente determinística, seria necessário injetar também o provedor de fuso local (fora do
   escopo mínimo desta proposta).
+- `humanize` (`arrow/arrow.py:1165`) mantém a chamada direta a `dt_datetime.now(timezone.utc)`;
+  trocá-la pelo relógio injetado é o passo seguinte natural, mas fica fora desta proposta para não
+  alterar de novo a assinatura de um método que já é testado por outro ângulo.
 
 ## 6. Como validar a proposta
 
@@ -1113,9 +1223,181 @@ determinístico, pois o instante e o fuso são explícitos.
    passando sem alteração, pois o relógio padrão é o mesmo.
 4. Conferir a cobertura: a execução completa deve continuar acima do limite de 99 % do projeto, e
    os novos branches (relógio aware/naive, `now` com e sem fuso) devem ser exercitados. A linha de
-   base da Etapa 3 é 1.902 testes, C0 99,91 % e C1 100 %.
+   base da Etapa 3 é 1.865 testes, C0 99,91 % e C1 100 %.
 5. Verificar explicitamente os testes de DST/`fold` já existentes em `tests/test_arrow.py`
    (`TestArrowFalsePositiveDst`, `TestArrowShift`), que exercitam horários ambíguos e imaginários.
 
 > Esta etapa é uma **proposta**: nenhum código de produção ou teste foi alterado. A refatoração
-> preserva a API pública existente e pode ser aplicada de forma incremental.
+> preserva a API pública existente e pode ser aplicada de forma incremental. A Etapa 7 implementa
+> os testes determinísticos **sem** aplicar a refatoração, substituindo apenas o relógio dentro do
+> teste — o que confirma experimentalmente o diagnóstico desta etapa.
+
+---
+
+# Etapa 7 – Contribuição com novos testes
+
+## 1. Unidade escolhida
+
+**Unidade:** `Arrow.now()` e `Arrow.utcnow()`, incluindo as delegações de `ArrowFactory`
+(`arrow/arrow.py:182-233` e `arrow/factory.py:299-340`).
+
+**Justificativa:** é a mesma unidade diagnosticada na Etapa 6. Os testes existentes comparam o
+resultado com o relógio real usando tolerância de 10 s (`tests/utils.py:assert_datetime_equality`),
+então **não distinguem o instante correto de um instante errado por até 10 segundos**. Esse é o
+vazio de teste que os novos casos preenchem.
+
+### Por que não os métodos sugeridos na divisão de tarefas
+
+A divisão de tarefas citava `Arrow.dehumanize`, `TzinfoParser.parse`, `Arrow.ceil/floor` e
+`util.validate_ordinal` como candidatos “mal cobertos”. A medição da Etapa 3 mostra que eles já
+estão com **100 % de linhas e 100 % de branches**: o critério “método mal coberto” não se aplica
+mais a este projeto. O que resta de fraco não é cobertura, é **força de asserção**, e o caso com
+oráculo por tolerância é o exemplo mais claro e verificável. As duas únicas linhas descobertas
+(`arrow/parser.py:28-29`) são o fallback de `zoneinfo` para Python < 3.9 e não podem ser cobertas
+na versão testada (3.12.3).
+
+## 2. Técnica
+
+Nenhuma alteração no código de produção. `arrow/arrow.py` faz
+`from datetime import datetime as dt_datetime`, ou seja, `dt_datetime` é um **alias de classe no
+topo do módulo**; substituí-lo temporariamente controla só o relógio lido pelo Arrow, sem patch
+global em `datetime`.
+
+```python
+class FixedDatetime(datetime):
+    fixed = datetime(1970, 1, 1, tzinfo=timezone.utc)
+
+    @classmethod
+    def now(cls, tz=None):
+        if tz is None:
+            return cls.fixed.replace(tzinfo=None)
+        return cls.fixed.astimezone(tz)
+
+
+@pytest.fixture
+def fixed_clock(monkeypatch):
+    def install(value):
+        FixedDatetime.fixed = value
+        monkeypatch.setattr(arrow_module, "dt_datetime", FixedDatetime)
+
+    return install
+```
+
+A subclasse é um `datetime` de verdade, então `Arrow.__init__` continua construindo objetos
+válidos; o `monkeypatch` garante a restauração ao fim de cada teste.
+
+## 3. Casos adicionados
+
+Arquivo `tests/test_arrow_clock.py` (classe `TestArrowClock`, 8 testes, sem tolerância):
+
+| # | Teste | O que afirma |
+|---:|---|---|
+| 1 | `test_utcnow_returns_exact_instant` | instante exato, **microssegundos inclusive**, e `fold == 0` |
+| 2 | `test_now_with_zoneinfo_returns_exact_instant` | `now(ZoneInfo("Asia/Tokyo"))` converte o instante fixo para +09:00 |
+| 3 | `test_now_with_pytz_returns_exact_instant` | mesmo resultado com `pytz`, cobrindo o ramo `localize` do `__init__` |
+| 4 | `test_now_without_timezone_uses_local_zone` | o instante convertido para UTC é exatamente o fixo, e o `utcoffset` é o do fuso local |
+| 5 | `test_now_preserves_fold` | horário ambíguo (`2021-11-07 01:30 America/New_York`) devolve `fold == 1` e offset de inverno (-05:00) |
+| 6 | `test_factory_utcnow_returns_exact_instant` | `arrow.utcnow()` devolve o instante fixo |
+| 7 | `test_factory_now_with_string_returns_exact_instant` | `arrow.now("Asia/Tokyo")` resolve o fuso e devolve o instante exato |
+| 8 | `test_factory_now_without_timezone_uses_local_zone` | `arrow.now()` sem fuso mantém o instante convertido para UTC |
+
+O caso 5 é o único que depende de uma linha de `fold` preservado: a comparação entre `datetime`
+conscientes do mesmo fuso ignora `fold`, por isso a asserção verifica `result.fold` e o `utcoffset`
+separadamente, e não apenas a igualdade.
+
+## 4. Resultados medidos
+
+| Métrica | Antes (1.865 testes) | Depois (1.873 testes) |
+|---|---:|---:|
+| Testes aprovados | 1.865 | **1.873** |
+| Falhas / erros | 0 / 0 | **0 / 0** |
+| C0 (linhas) | 2.313 / 2.315 (99,91 %) | **2.313 / 2.315 (99,91 %)** |
+| C1 (branches) | 692 / 692 (100 %) | **692 / 692 (100 %)** |
+| Cobertura combinada | 99,93 % | **99,93 %** |
+| `--cov-fail-under=99` | atingido | **atingido** |
+
+**A cobertura não sobe** — e isso está registrado de propósito. As linhas de `now`/`utcnow` já eram
+executadas pelos testes existentes; o ganho é de **qualidade da asserção**, não de porcentagem. Um relatório que apresentasse “cobertura de 99,91 % para 100 %” aqui estaria medindo
+outra coisa.
+
+### Demonstração da diferença
+
+O script `scripts/etapa7_demonstracao.py` injeta um relógio **9 segundos adiantado** e avalia as
+duas formas de asserção. Saída registrada em `analise/etapa7-demonstracao.txt`:
+
+```
+Instante verdadeiro:        2026-12-10T22:14:20+00:00
+Relógio injetado:           2026-12-10T22:14:29+00:00 (+9 s)
+Arrow.utcnow() retornou:    2026-12-10T22:14:29+00:00
+Desvio em relação ao real:  9.000 s
+
+Asserção atual (|desvio| < 10 s):  PASSA
+Asserção nova (igualdade exata):   FALHA
+```
+
+Com 9 s de erro o teste atual continua verde; o teste novo o detecta. É a evidência objetiva do que
+a Etapa 6 argumenta.
+
+## 5. Defeitos encontrados
+
+**Nenhum.** Os oito casos passaram sem ajuste de asserção, e o comportamento em horário ambíguo
+(`fold = 1`) mostrou-se correto. Não houve, portanto, defeito a reportar; a contribuição é de
+proteção contra regressão, não de correção.
+
+## 6. Limitações
+
+- **Cobertura estática:** não há linha nova a cobrir; o ganho é de força de asserção (seção 4).
+- **Escopo do patch:** a substituição de `arrow.arrow.dt_datetime` vale para o módulo inteiro
+durante o teste. Qualquer `isinstance(x, dt_datetime)` executado nesse escopo veria a subclasse;
+os oito casos não exercitam esses caminhos.
+- **Acoplamento ao alias interno:** os testes dependem do nome `dt_datetime` em `arrow.arrow`. Se
+o projeto trocar a forma de importar `datetime`, os testes quebram — o que também sinaliza que a
+refatoração da Etapa 6 é o caminho definitivo.
+- **`now()` sem fuso:** o valor de parede continua dependendo do fuso da máquina; o que fica
+determinístico é o instante convertido para UTC (casos 4 e 8).
+- **`Arrow.humanize`:** a chamada direta a `dt_datetime.now` (linha 1165) permanece; ver Etapa 6,
+seção 5.
+
+## 7. Entregáveis e reprodução
+
+```bash
+cd arrow
+git apply ../testes-novos/etapa7.patch
+COVERAGE_FILE=../analise/.coverage-etapa7 ../.venv/bin/python -m pytest -v -o addopts="" \
+    --cov-branch --cov=arrow --cov-fail-under=99 --cov-report=term-missing \
+    --cov-report=json:../analise/etapa7-coverage.json 2>&1 | tee ../analise/etapa7-suite.log
+```
+
+| Arquivo | Conteúdo |
+|---|---|
+| `testes-novos/test_arrow_clock.py` | os 8 testes, no padrão da suíte |
+| `testes-novos/etapa7.patch` | patch de 105 linhas, aplicável sobre a tag `1.4.0` |
+| `analise/etapa7-suite.log` | execução completa depois (1.873 testes) |
+| `analise/etapa7-coverage.json`, `analise/.coverage-etapa7` | cobertura depois (JSON e base do coverage.py) |
+| `analise/etapa7-demonstracao.txt` | saída do experimento de tolerância |
+| `scripts/etapa7_demonstracao.py` | script que reproduz o experimento |
+
+O patch foi gerado com `git add -N` + `git diff` (sem commit) e verificado com `git apply --check`;
+o clone permanece limpo no commit `2c1f518`.
+
+---
+
+# Reprodutibilidade
+
+Todos os números deste relatório podem ser reexecutados a partir do código fixado em `arrow/`
+(versão 1.4.0, commit `2c1f518`).
+
+| Etapa | Comando | Artefatos |
+|---|---|---|
+| 2 | `.venv/bin/python scripts/inventario_testes.py` e `.venv/bin/python scripts/classificar_testes.py` | `analise/inventario-testes.csv` (669 testes com nível e justificativa) |
+| 3 | Execução descrita na seção 2 da Etapa 3 | `analise/suite.log`, `resultados.xml`, `cobertura.xml`, `coverage.json`, `analise/.coverage` |
+| 3 | `.venv/bin/python scripts/cobertura_classe.py` | `analise/cobertura-classes.csv` (93 classes, C0 por classe) |
+| 4 | `cd analise && ../.venv/bin/python ../scripts/metricas_projeto.py --src ../arrow/arrow --csv metricas_classes.csv --metodos metricas_metodos.csv` | `analise/metricas_classes.csv` (93 classes), `analise/metricas_metodos.csv` (146 métodos), `analise/metricas_resumo.json` |
+| 7 | `cd arrow && git apply ../testes-novos/etapa7.patch` e a suíte da seção 7 da Etapa 7 | `analise/etapa7-suite.log`, `analise/etapa7-coverage.json` |
+| 7 | `.venv/bin/python scripts/etapa7_demonstracao.py` | `analise/etapa7-demonstracao.txt` |
+| todas | `.venv/bin/python scripts/relatorio_pdf.py` (requer `weasyprint` e `markdown`) | `RELATORIO_CONSOLIDADO.pdf` (35 páginas, gerado deste `.md`) |
+| todas | `.venv/bin/python scripts/ambiente.py` | `analise/ambiente.txt` |
+
+O `ambiente.txt` registra interpretador, commit e estado do clone, versões dos pacotes e o
+SHA-256 de cada arquivo-fonte analisado, permitindo conferir que os artefatos vieram exatamente do
+código declarado.
