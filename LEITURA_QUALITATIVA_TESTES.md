@@ -6,8 +6,8 @@ segundo **Meszaros**.
 
 ## 1. Critério e composição da amostra
 
-**População:** 708 métodos de teste (1.902 casos coletados, por causa das parametrizações), em 7
-arquivos. A amostra tem **18 métodos (2,5 % da população)** e foi escolhida por
+**População:** 669 métodos de teste (1.865 casos coletados, por causa das parametrizações), em 7
+arquivos. A amostra tem **18 métodos (2,7 % da população)** e foi escolhida por
 **estratificação intencional**, não por sorteio:
 
 1. **Todos os arquivos de teste** estão representados.
@@ -20,7 +20,7 @@ arquivos. A amostra tem **18 métodos (2,5 % da população)** e foi escolhida p
 | Arquivo | Métodos na amostra | Níveis | Técnicas cobertas |
 |---|---:|---|---|
 | `test_util.py` | 2 | unidade | funções puras, exceções, `time.time()` |
-| `test_formatter.py` | 1 | integração | `parametrize` com 598 fusos |
+| `test_formatter.py` | 1 | integração | `parametrize` com 599 fusos |
 | `test_parser.py` | 5 | unidade / integração | stub, mock, cache, `parametrize` de fusos, parser+formatter, regressão |
 | `test_factory.py` | 2 | sistema | locale real, ISO, relógio real, regressão |
 | `test_arrow.py` | 3 | unidade / integração | granularidade, laço de 131 locales, DST/fusos |
@@ -28,9 +28,9 @@ arquivos. A amostra tem **18 métodos (2,5 % da população)** e foi escolhida p
 | `test_api.py` | 2 | unidade / integração | stub, subclasse real |
 
 A amostra **não permite inferência estatística** sobre a suíte; ela foi montada para cobrir a
-variedade de técnicas e riscos. Os 18 métodos executam **1.212 casos** (1.196 deles vindos de duas
-parametrizações de 598 fusos) e passaram em **1,02 s** sem cobertura (1,63 s com o plugin de
-cobertura) quando executados isoladamente.
+variedade de técnicas e riscos. Os 18 métodos executam **1.214 casos** (1.198 deles vindos de duas
+parametrizações de 599 fusos) e passaram em cerca de **2 s** quando executados isoladamente — o
+tempo absoluto varia com a máquina, por isso não é usado como evidência.
 
 ## 2. Convenção de contagem de asserções
 
@@ -48,10 +48,10 @@ cobertura) quando executados isoladamente.
 |---:|---|---|---|---:|---|
 | 1 | `TestUtil.test_next_weekday` (`test_util.py:10`) | Unidade | O próximo dia da semana após 1970-01-01 para cada valor de 0 a 6; rejeita 7 e -1 com `ValueError`. | 9 (7 `assert` + 2 `raises`) | Nenhum |
 | 2 | `TestUtil.test_is_timestamp` (`test_util.py:39`) | Unidade | Aceita inteiro, float e string numérica como timestamp; rejeita `True`/`False`, objeto arbitrário e string ISO. | 8 | Nenhum |
-| 3 | `TestFormatterFormatToken.test_timezone_formatter` (`test_formatter.py:130`) | Integração | Para cada um dos 598 fusos, formata `ZZZ` na data fixa 1986-02-14 e compara com `dt.tzname()`; como `ZZZ` também retorna `dt.tzname()`, o oráculo repete a implementação. | 1 / 598 | Nenhum (banco real de fusos) |
+| 3 | `TestFormatterFormatToken.test_timezone_formatter` (`test_formatter.py:130`) | Integração | Para cada um dos 599 fusos, formata `ZZZ` na data fixa 1986-02-14 e compara com `dt.tzname()`; como `ZZZ` também retorna `dt.tzname()`, o oráculo repete a implementação. | 1 / 599 | Nenhum (banco real de fusos) |
 | 4 | `TestDateTimeParser.test_parse_multiformat` (`test_parser.py:24`) | Unidade | `_parse_multiformat` tenta o primeiro formato (que lança `ParserError`) e retorna o resultado do segundo. | 2 (1 `assert` + 1 `raises`) | Stub em `DateTimeParser.parse`; objeto de retorno stub |
 | 5 | `TestDateTimeParser.test_parser_1_line_caching` (`test_parser.py:99`) | Unidade | Com `cache_size=1`, 100 chamadas ao mesmo formato geram 1 chamada real; alternar formatos gera 2 e depois 3; confere os argumentos. | 6 (300 chamadas ao mock) | Mock em `_generate_pattern_re` |
-| 6 | `TestDateTimeParserParse.test_parse_tz_name_zzz` (`test_parser.py:326`) | Integração | Para cada um dos 598 fusos, faz o parse de `"2013-01-01 <fuso>"` com `ZZZ`; rejeita três strings de offset que não são nomes de fuso. | 4 / 2.392 (1 `assert` + 3 `raises` por fuso) | Nenhum (banco real de fusos) |
+| 6 | `TestDateTimeParserParse.test_parse_tz_name_zzz` (`test_parser.py:326`) | Integração | Para cada um dos 599 fusos, faz o parse de `"2013-01-01 <fuso>"` com `ZZZ`; rejeita três strings de offset que não são nomes de fuso. | 4 / 2.396 (1 `assert` + 3 `raises` por fuso) | Nenhum (banco real de fusos) |
 | 7 | `TestDateTimeParserParse.test_parse_ddd_and_dddd_then_format` (`test_parser.py:645`) | Integração | Faz o parse de dias abreviados e completos e formata de volta para os 7 dias; regressão da issue #446 (parser → formatter). | 14 | Nenhum |
 | 8 | `TestFuzzInput.test_no_match_group` (`test_parser.py:1594`) | Unidade | Entrada de formato malformada deve lançar `ParserMatchError`, e não um erro interno de regex; regressão da issue #860. | 1 (`raises`) | Nenhum |
 | 9 | `TestGet.test_one_arg_iso_str` (`test_factory.py:206`) | Sistema | `factory.get(dt.isoformat())` reconstrói o `datetime` atual em UTC; compara com tolerância de 10 s. | 1 indireta (helper) | Nenhum (relógio real) |
@@ -92,8 +92,8 @@ Legenda: ✅ atende · ⚠️ atende com ressalva · n/v não observável a part
 
 ### 4.1 F – Fast
 
-Todos os 18 métodos são rápidos: a amostra inteira, com **1.212 casos**, executou em **1,02 s**
-sem cobertura (1,63 s com o plugin). Mesmo os dois testes parametrizados sobre 598 fusos não
+Todos os 18 métodos são rápidos: a amostra inteira, com **1.214 casos**, executou em cerca de
+**2 s**. Mesmo os dois testes parametrizados sobre 599 fusos não
 comprometem a velocidade da suíte completa (5,89 s na Etapa 3).
 
 ### 4.2 I – Isolated / Independent
@@ -113,7 +113,7 @@ Dois testes têm repetibilidade **condicionada ao ambiente**:
   resultado pode divergir. O projeto inclui `tzdata`, mas **sem versão fixada** em
   `requirements/requirements.txt`, o que enfraquece a repetibilidade estrita.
 
-Os testes #3 e #6 usam 598 fusos reais, mas o valor esperado é derivado do mesmo `ZoneInfo` usado
+Os testes #3 e #6 usam 599 fusos reais, mas o valor esperado é derivado do mesmo `ZoneInfo` usado
 pelo código; a lista é filtrada para zonas disponíveis em `zoneinfo`, então a repetibilidade é
 boa, ainda que dependa da presença das zonas no ambiente. Os demais testes são determinísticos:
 datas fixas, dados de locale versionados no repositório e dublês.
@@ -157,7 +157,7 @@ herdando o comportamento verdadeiro, usada para verificar se a fábrica respeita
 Quatorze dos 18 testes não usam dublês. Eles lidam com dependências externas usando **objetos
 reais e dados versionados**:
 
-- **Banco de fusos:** #3, #6 e #13 usam `zoneinfo`/`tzdata` reais (598 zonas nos testes
+- **Banco de fusos:** #3, #6 e #13 usam `zoneinfo`/`tzdata` reais (599 zonas nos testes
   parametrizados). Não há mock de fuso, o que dá confiança à integração; #13 é o único que
   compara tempos de parede fixos em transições históricas e, por isso, depende mais diretamente
   da versão do banco.
@@ -215,7 +215,6 @@ reais e dados versionados**:
 ## 7. Como reproduzir a amostra
 
 ```bash
-cd arrow
 .venv/bin/python -m pytest -q -p no:cacheprovider --no-cov \
   tests/test_util.py::TestUtil::test_next_weekday \
   tests/test_util.py::TestUtil::test_is_timestamp \
@@ -237,7 +236,7 @@ cd arrow
   tests/test_api.py::TestModule::test_factory
 ```
 
-Resultado observado: **1.212 passed em 1,02 s**. O `--no-cov` é necessário porque o
+Resultado observado: **1.214 passed em cerca de 2 s**. O `--no-cov` é necessário porque o
 `--cov-fail-under=99` do `tox.ini` é intencionalmente incompatível com a execução de um
 subconjunto: sem ele, o pytest reportaria cobertura abaixo do limite e retornaria código de falha
 de cobertura, embora todos os testes tenham passado. Para a medição de cobertura, deve-se rodar a

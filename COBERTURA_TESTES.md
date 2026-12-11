@@ -19,13 +19,12 @@ executada sobre a suíte completa em `tests/`.
   (`--cov-fail-under=99`). O CI (`.github/workflows/continuous_integration.yml`) envia
   `coverage.xml` ao Codecov.
 
-- **Ambiente usado:** Python 3.14.10, `arrow 1.4.0`, `pytest 9.2.0`, em um virtualenv local
+- **Ambiente usado:** Python 3.12.3, `arrow 1.4.0`, `pytest 9.2.0`, em um virtualenv local
   (`.venv`, já ignorado pelo `.gitignore`).
 
 ## 2. Como reproduzir
 
 ```bash
-cd arrow
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements/requirements-tests.txt .
 .venv/bin/python -m pytest \
@@ -43,17 +42,17 @@ O comando usa automaticamente o `addopts` do `tox.ini`; os relatórios são gera
 
 | Métrica | Resultado |
 |---|---|
-| Testes executados | **1902 passed** (0 failed, 0 skipped) |
-| Tempo | 5,89 s |
+| Testes executados | **1865 passed** (0 failed, 0 skipped) |
+| Tempo | 43,76 s |
 | Avisos | 1 (`DeprecationWarning` de `dateutil.zoneinfo` em `tests/utils.py`) |
-| Cobertura de comandos (**C0**) | **99,91 %** (2288 de 2290 comandos) |
+| Cobertura de comandos (**C0**) | **99,91 %** (2313 de 2315 comandos) |
 | Cobertura de branches (**C1**) | **100,00 %** (692 de 692 branches) |
 | Cobertura combinada (coverage.py) | **99,93 %** |
 | Limite mínimo configurado | 99 % — **atingido** |
 
 ### C0 × C1
 
-- **C0 (comandos/instruções):** `(2288 / 2290) × 100 = 99,91 %`. Apenas 2 comandos nunca foram
+- **C0 (comandos/instruções):** `(2313 / 2315) × 100 = 99,91 %`. Apenas 2 comandos nunca foram
   executados.
 - **C1 (branches):** `(692 / 692) × 100 = 100 %`. Todas as decisões (`if`/`try`/laços) tiveram os
   dois caminhos exercitados; `BrPart = 0` (nenhum branch parcialmente coberto).
@@ -69,14 +68,14 @@ O comando usa automaticamente o `addopts` do `tox.ini`; os relatórios são gera
 | `arrow/__init__.py` | 7 | 0 | 100,00 % | 0 | 0 | 100,00 % |
 | `arrow/_version.py` | 1 | 0 | 100,00 % | 0 | 0 | 100,00 % |
 | `arrow/api.py` | 20 | 0 | 100,00 % | 0 | 0 | 100,00 % |
-| `arrow/arrow.py` | 560 | 0 | 100,00 % | 240 | 0 | 100,00 % |
+| `arrow/arrow.py` | 563 | 0 | 100,00 % | 240 | 0 | 100,00 % |
 | `arrow/constants.py` | 12 | 0 | 100,00 % | 0 | 0 | 100,00 % |
-| `arrow/factory.py` | 79 | 0 | 100,00 % | 50 | 0 | 100,00 % |
-| `arrow/formatter.py` | 100 | 0 | 100,00 % | 70 | 0 | 100,00 % |
-| `arrow/locales.py` | 1172 | 0 | 100,00 % | 176 | 0 | 100,00 % |
-| `arrow/parser.py` | 294 | 2 | 99,32 % | 134 | 0 | 100,00 % |
+| `arrow/factory.py` | 80 | 0 | 100,00 % | 50 | 0 | 100,00 % |
+| `arrow/formatter.py` | 101 | 0 | 100,00 % | 70 | 0 | 100,00 % |
+| `arrow/locales.py` | 1176 | 0 | 100,00 % | 176 | 0 | 100,00 % |
+| `arrow/parser.py` | 310 | 2 | 99,35 % | 134 | 0 | 100,00 % |
 | `arrow/util.py` | 45 | 0 | 100,00 % | 22 | 0 | 100,00 % |
-| **TOTAL** | **2290** | **2** | **99,91 %** | **692** | **0** | **100,00 %** |
+| **TOTAL** | **2315** | **2** | **99,91 %** | **692** | **0** | **100,00 %** |
 
 ## 5. Comandos não cobertos
 
@@ -90,7 +89,7 @@ except ImportError:
 ```
 
 **Motivo:** é o *fallback* para Python < 3.9, quando `zoneinfo` ainda não fazia parte da biblioteca
-padrão. No Python 3.14 usado na medição, o `import` da linha 27 sempre funciona, então o `except`
+padrão. No Python 3.12 usado na medição, o `import` da linha 27 sempre funciona, então o `except`
 nunca é executado. O trecho é legítimo e necessário: o projeto declara suporte a Python ≥ 3.8
 (`requires-python = ">=3.8"` e `envlist` do tox com `py38`), e em Python 3.8 essas linhas seriam
 cobertas. Não é, portanto, código morto nem uma falha de teste.
@@ -108,6 +107,6 @@ não entram no denominador de C0/C1.
 - O projeto já **impõe 99 %** como porta de qualidade no `tox.ini`; a execução passou com folga.
 - **Limitação:** cobertura alta não mede a qualidade das asserções — um teste pode executar a linha
   sem verificar o resultado. A Etapa 2 (pirâmide) e a revisão dos testes complementam essa leitura.
-- **Limitação ambiental:** a medição foi feita apenas em Python 3.14. Nos demais interpretadores do
-  `envlist` (3.8–3.13), os números podem variar pontualmente por causa de ramos específicos de
+- **Limitação ambiental:** a medição foi feita apenas em Python 3.12. Nos demais interpretadores do
+  `envlist` (3.8–3.14), os números podem variar pontualmente por causa de ramos específicos de
   versão (como o `fallback` de `zoneinfo`); o CI do projeto executa a matriz completa.
