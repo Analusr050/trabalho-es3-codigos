@@ -1,0 +1,10 @@
+Demonstração da Etapa 7 — asserção por tolerância x igualdade exata
+Instante verdadeiro:        2026-12-10T22:14:20+00:00
+Relógio injetado:           2026-12-10T22:14:29+00:00 (+9 s)
+Arrow.utcnow() retornou:    2026-12-10T22:14:29+00:00
+Desvio em relação ao real:  9.000 s
+
+Asserção atual (|desvio| < 10 s):  PASSA
+Asserção nova (igualdade exata):   FALHA
+
+Conclusão: com 9 s de erro o teste atual continua verde; o teste novo o detecta.
