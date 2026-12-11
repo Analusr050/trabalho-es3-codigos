@@ -1,0 +1,670 @@
+arquivo,classe,metodo,linha,parametros,nivel,justificativa
+tests/test_api.py,TestModule,test_get,5,mocker,Unidade,Verifica a delegação da fachada api para _factory com mocker.patch; colaborador substituído por dublê.
+tests/test_api.py,TestModule,test_utcnow,10,mocker,Unidade,Verifica a delegação da fachada api para _factory com mocker.patch; colaborador substituído por dublê.
+tests/test_api.py,TestModule,test_now,15,mocker,Unidade,Verifica a delegação da fachada api para _factory com mocker.patch; colaborador substituído por dublê.
+tests/test_api.py,TestModule,test_factory,20,,Integração,Constrói um ArrowFactory real e verifica a criação de Arrow customizada: api + factory + Arrow.
+tests/test_arrow.py,TestTestArrowInit,test_init_bad_input,25,,Unidade,Valida a construção de Arrow com parâmetros padrão e datas de referência.
+tests/test_arrow.py,TestTestArrowInit,test_init,35,,Unidade,Valida a construção de Arrow com parâmetros padrão e datas de referência.
+tests/test_arrow.py,TestTestArrowInit,test_init_pytz_timezone,65,,Integração,Integração com pytz na construção de Arrow.
+tests/test_arrow.py,TestTestArrowInit,test_init_zoneinfo_timezone,75,,Unidade,Valida a construção de Arrow com parâmetros padrão e datas de referência.
+tests/test_arrow.py,TestTestArrowInit,test_init_dateutil_timezone,85,,Unidade,Valida a construção de Arrow com parâmetros padrão e datas de referência.
+tests/test_arrow.py,TestTestArrowInit,test_init_with_fold,95,,Unidade,Valida a construção de Arrow com parâmetros padrão e datas de referência.
+tests/test_arrow.py,TestTestArrowFactory,test_now,108,,Unidade,"Fábricas de classe (now, utcnow, fromtimestamp, fromdatetime, ...) de um único componente."
+tests/test_arrow.py,TestTestArrowFactory,test_utcnow,113,,Unidade,"Fábricas de classe (now, utcnow, fromtimestamp, fromdatetime, ...) de um único componente."
+tests/test_arrow.py,TestTestArrowFactory,test_fromtimestamp,122,,Unidade,"Fábricas de classe (now, utcnow, fromtimestamp, fromdatetime, ...) de um único componente."
+tests/test_arrow.py,TestTestArrowFactory,test_utcfromtimestamp,143,,Unidade,"Fábricas de classe (now, utcnow, fromtimestamp, fromdatetime, ...) de um único componente."
+tests/test_arrow.py,TestTestArrowFactory,test_fromdatetime,154,,Unidade,"Fábricas de classe (now, utcnow, fromtimestamp, fromdatetime, ...) de um único componente."
+tests/test_arrow.py,TestTestArrowFactory,test_fromdatetime_dt_tzinfo,161,,Unidade,"Fábricas de classe (now, utcnow, fromtimestamp, fromdatetime, ...) de um único componente."
+tests/test_arrow.py,TestTestArrowFactory,test_fromdatetime_tzinfo_arg,168,,Unidade,"Fábricas de classe (now, utcnow, fromtimestamp, fromdatetime, ...) de um único componente."
+tests/test_arrow.py,TestTestArrowFactory,test_fromdate,175,,Unidade,"Fábricas de classe (now, utcnow, fromtimestamp, fromdatetime, ...) de um único componente."
+tests/test_arrow.py,TestTestArrowFactory,test_strptime,182,,Unidade,"Fábricas de classe (now, utcnow, fromtimestamp, fromdatetime, ...) de um único componente."
+tests/test_arrow.py,TestTestArrowFactory,test_fromordinal,195,,Unidade,"Fábricas de classe (now, utcnow, fromtimestamp, fromdatetime, ...) de um único componente."
+tests/test_arrow.py,TestTestArrowRepresentation,test_repr,215,,Unidade,"repr, str, hash, format e clone do objeto."
+tests/test_arrow.py,TestTestArrowRepresentation,test_str,220,,Unidade,"repr, str, hash, format e clone do objeto."
+tests/test_arrow.py,TestTestArrowRepresentation,test_hash,225,,Unidade,"repr, str, hash, format e clone do objeto."
+tests/test_arrow.py,TestTestArrowRepresentation,test_format,230,,Unidade,"repr, str, hash, format e clone do objeto."
+tests/test_arrow.py,TestTestArrowRepresentation,test_bare_format,235,,Unidade,"repr, str, hash, format e clone do objeto."
+tests/test_arrow.py,TestTestArrowRepresentation,test_format_no_format_string,240,,Unidade,"repr, str, hash, format e clone do objeto."
+tests/test_arrow.py,TestTestArrowRepresentation,test_clone,245,,Unidade,"repr, str, hash, format e clone do objeto."
+tests/test_arrow.py,TestArrowAttribute,test_getattr_base,254,,Unidade,"Propriedades (week, quarter, fold, ambiguous, ...)."
+tests/test_arrow.py,TestArrowAttribute,test_getattr_week,258,,Unidade,"Propriedades (week, quarter, fold, ambiguous, ...)."
+tests/test_arrow.py,TestArrowAttribute,test_getattr_quarter,261,,Unidade,"Propriedades (week, quarter, fold, ambiguous, ...)."
+tests/test_arrow.py,TestArrowAttribute,test_getattr_dt_value,282,,Unidade,"Propriedades (week, quarter, fold, ambiguous, ...)."
+tests/test_arrow.py,TestArrowAttribute,test_tzinfo,285,,Unidade,"Propriedades (week, quarter, fold, ambiguous, ...)."
+tests/test_arrow.py,TestArrowAttribute,test_naive,288,,Unidade,"Propriedades (week, quarter, fold, ambiguous, ...)."
+tests/test_arrow.py,TestArrowAttribute,test_timestamp,291,,Unidade,"Propriedades (week, quarter, fold, ambiguous, ...)."
+tests/test_arrow.py,TestArrowAttribute,test_int_timestamp,294,,Unidade,"Propriedades (week, quarter, fold, ambiguous, ...)."
+tests/test_arrow.py,TestArrowAttribute,test_float_timestamp,297,,Unidade,"Propriedades (week, quarter, fold, ambiguous, ...)."
+tests/test_arrow.py,TestArrowAttribute,test_getattr_fold,300,,Unidade,"Propriedades (week, quarter, fold, ambiguous, ...)."
+tests/test_arrow.py,TestArrowAttribute,test_getattr_ambiguous,312,,Unidade,"Propriedades (week, quarter, fold, ambiguous, ...)."
+tests/test_arrow.py,TestArrowAttribute,test_getattr_imaginary,319,,Unidade,"Propriedades (week, quarter, fold, ambiguous, ...)."
+tests/test_arrow.py,TestArrowComparison,test_eq,329,,Unidade,Operadores de comparação entre objetos Arrow.
+tests/test_arrow.py,TestArrowComparison,test_ne,334,,Unidade,Operadores de comparação entre objetos Arrow.
+tests/test_arrow.py,TestArrowComparison,test_gt,339,,Unidade,Operadores de comparação entre objetos Arrow.
+tests/test_arrow.py,TestArrowComparison,test_ge,351,,Unidade,Operadores de comparação entre objetos Arrow.
+tests/test_arrow.py,TestArrowComparison,test_lt,358,,Unidade,Operadores de comparação entre objetos Arrow.
+tests/test_arrow.py,TestArrowComparison,test_le,370,,Unidade,Operadores de comparação entre objetos Arrow.
+tests/test_arrow.py,TestArrowMath,test_add_timedelta,380,,Unidade,"Operações + e - com timedelta, datetime e Arrow."
+tests/test_arrow.py,TestArrowMath,test_add_other,385,,Unidade,"Operações + e - com timedelta, datetime e Arrow."
+tests/test_arrow.py,TestArrowMath,test_radd,389,,Unidade,"Operações + e - com timedelta, datetime e Arrow."
+tests/test_arrow.py,TestArrowMath,test_sub_timedelta,394,,Unidade,"Operações + e - com timedelta, datetime e Arrow."
+tests/test_arrow.py,TestArrowMath,test_sub_datetime,399,,Unidade,"Operações + e - com timedelta, datetime e Arrow."
+tests/test_arrow.py,TestArrowMath,test_sub_arrow,404,,Unidade,"Operações + e - com timedelta, datetime e Arrow."
+tests/test_arrow.py,TestArrowMath,test_sub_other,409,,Unidade,"Operações + e - com timedelta, datetime e Arrow."
+tests/test_arrow.py,TestArrowMath,test_rsub_datetime,413,,Unidade,"Operações + e - com timedelta, datetime e Arrow."
+tests/test_arrow.py,TestArrowMath,test_rsub_other,418,,Unidade,"Operações + e - com timedelta, datetime e Arrow."
+tests/test_arrow.py,TestArrowDatetimeInterface,test_date,425,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_time,430,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_timetz,435,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_astimezone,440,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_utcoffset,447,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_dst,452,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_timetuple,457,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_utctimetuple,462,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_toordinal,467,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_weekday,472,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_isoweekday,477,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_isocalendar,482,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_isoformat,487,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_isoformat_timespec,492,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_simplejson,505,,Integração,Integração com simplejson na serialização.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_ctime,510,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowDatetimeInterface,test_strftime,515,,Unidade,Delegação à interface de datetime.
+tests/test_arrow.py,TestArrowFalsePositiveDst,test_dst,545,,Unidade,Regressão de DST na construção de Arrow.
+tests/test_arrow.py,TestArrowConversion,test_to,569,,Integração,to() resolvido contra o banco real de fusos em várias zonas e transições de DST.
+tests/test_arrow.py,TestArrowConversion,test_to_pacific_then_utc,581,,Integração,to() resolvido contra o banco real de fusos em várias zonas e transições de DST.
+tests/test_arrow.py,TestArrowConversion,test_to_amsterdam_then_utc,586,,Integração,to() resolvido contra o banco real de fusos em várias zonas e transições de DST.
+tests/test_arrow.py,TestArrowConversion,test_to_israel_same_offset,591,,Integração,to() resolvido contra o banco real de fusos em várias zonas e transições de DST.
+tests/test_arrow.py,TestArrowConversion,test_anchorage_dst,599,,Integração,to() resolvido contra o banco real de fusos em várias zonas e transições de DST.
+tests/test_arrow.py,TestArrowConversion,test_chicago_fall,606,,Integração,to() resolvido contra o banco real de fusos em várias zonas e transições de DST.
+tests/test_arrow.py,TestArrowConversion,test_toronto_gap,613,,Integração,to() resolvido contra o banco real de fusos em várias zonas e transições de DST.
+tests/test_arrow.py,TestArrowConversion,test_sydney_gap,622,,Integração,to() resolvido contra o banco real de fusos em várias zonas e transições de DST.
+tests/test_arrow.py,TestArrowPickling,test_pickle_and_unpickle,633,,Unidade,Serialização e desserialização do objeto (pickle).
+tests/test_arrow.py,TestArrowReplace,test_not_attr,644,,Unidade,Substituição de atributos e validações.
+tests/test_arrow.py,TestArrowReplace,test_replace,648,,Unidade,Substituição de atributos e validações.
+tests/test_arrow.py,TestArrowReplace,test_replace_tzinfo,658,,Unidade,Substituição de atributos e validações.
+tests/test_arrow.py,TestArrowReplace,test_replace_fold,665,,Unidade,Substituição de atributos e validações.
+tests/test_arrow.py,TestArrowReplace,test_replace_fold_and_other,674,,Unidade,Substituição de atributos e validações.
+tests/test_arrow.py,TestArrowReplace,test_replace_week,680,,Unidade,Substituição de atributos e validações.
+tests/test_arrow.py,TestArrowReplace,test_replace_quarter,684,,Unidade,Substituição de atributos e validações.
+tests/test_arrow.py,TestArrowReplace,test_replace_quarter_and_fold,688,,Unidade,Substituição de atributos e validações.
+tests/test_arrow.py,TestArrowReplace,test_replace_other_kwargs,695,,Unidade,Substituição de atributos e validações.
+tests/test_arrow.py,TestArrowShift,test_not_attr,701,,Unidade,"Deslocamentos de data/hora, incluindo datetimes imaginários."
+tests/test_arrow.py,TestArrowShift,test_shift,710,,Unidade,"Deslocamentos de data/hora, incluindo datetimes imaginários."
+tests/test_arrow.py,TestArrowShift,test_shift_negative,766,,Unidade,"Deslocamentos de data/hora, incluindo datetimes imaginários."
+tests/test_arrow.py,TestArrowShift,test_shift_quarters_bug,801,,Unidade,"Deslocamentos de data/hora, incluindo datetimes imaginários."
+tests/test_arrow.py,TestArrowShift,test_shift_positive_imaginary,818,,Unidade,"Deslocamentos de data/hora, incluindo datetimes imaginários."
+tests/test_arrow.py,TestArrowShift,test_shift_negative_imaginary,848,,Unidade,"Deslocamentos de data/hora, incluindo datetimes imaginários."
+tests/test_arrow.py,TestArrowShift,test_shift_with_imaginary_check,871,,Unidade,"Deslocamentos de data/hora, incluindo datetimes imaginários."
+tests/test_arrow.py,TestArrowShift,test_shift_without_imaginary_check,876,,Unidade,"Deslocamentos de data/hora, incluindo datetimes imaginários."
+tests/test_arrow.py,TestArrowShift,test_shift_kiritimati,884,,Unidade,"Deslocamentos de data/hora, incluindo datetimes imaginários."
+tests/test_arrow.py,TestArrowRange,test_year,901,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_quarter,915,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_month,927,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_week,941,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_day,956,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_hour,970,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_minute,992,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_second,1006,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_arrow,1020,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_naive_tz,1036,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_aware_same_tz,1044,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_aware_different_tz,1054,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_aware_tz,1064,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_imaginary,1075,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_unsupported,1087,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_range_over_months_ending_on_different_days,1095,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_range_over_quarter_months_ending_on_different_days,1126,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowRange,test_range_over_year_maintains_end_date_across_leap_year,1134,,Unidade,Geração de intervalos por unidade de tempo.
+tests/test_arrow.py,TestArrowSpanRange,test_year,1146,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_quarter,1170,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_month,1182,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_week,1194,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_day,1213,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_days,1239,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_hour,1265,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_minute,1301,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_second,1327,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_naive_tz,1353,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_aware_same_tz,1364,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_aware_different_tz,1377,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_aware_tz,1391,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_bounds_param_is_passed,1403,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_exact_bound_exclude,1415,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_exact_floor_equals_end,1451,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_exact_bound_include,1506,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowSpanRange,test_small_interval_exact_open_bounds,1538,,Unidade,"Intervalos e limites (bounds, exact)."
+tests/test_arrow.py,TestArrowInterval,test_incorrect_input,1560,,Unidade,Método interval().
+tests/test_arrow.py,TestArrowInterval,test_correct,1568,,Unidade,Método interval().
+tests/test_arrow.py,TestArrowInterval,test_bounds_param_is_passed,1590,,Unidade,Método interval().
+tests/test_arrow.py,TestArrowInterval,test_exact,1607,,Unidade,Método interval().
+tests/test_arrow.py,TestArrowSpan,test_span_attribute,1634,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_span_year,1638,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_span_quarter,1644,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_span_quarter_count,1650,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_span_year_count,1656,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_span_month,1662,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_span_week,1668,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_span_day,1694,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_span_hour,1700,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_span_minute,1706,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_span_second,1712,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_span_microsecond,1718,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_floor,1724,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_floor_week_start,1730,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_ceil_week_start,1759,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_floor_ceil_week_start_values,1788,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_floor_ceil_week_start_backward_compatibility,1817,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_floor_ceil_week_start_ignored_for_non_week_frames,1831,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_floor_ceil_week_start_validation,1847,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_span_inclusive_inclusive,1886,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_span_exclusive_inclusive,1892,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_span_exclusive_exclusive,1898,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_bounds_are_validated,1904,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_exact,1908,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_exact_inclusive_inclusive,1917,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_exact_exclusive_inclusive,1923,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_exact_exclusive_exclusive,1929,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowSpan,test_all_parameters_specified,1935,,Unidade,"span(), floor() e ceil()."
+tests/test_arrow.py,TestArrowHumanize,test_granularity,1944,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_multiple_granularity,2040,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_seconds,2113,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_minute,2123,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_minutes,2132,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_hour,2141,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_hours,2150,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_day,2159,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_days,2180,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_week,2199,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_weeks,2208,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_month,2217,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_months,2226,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_year,2236,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_years,2245,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_arrow,2260,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_datetime_tzinfo,2267,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_other,2274,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_invalid_locale,2280,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_none,2286,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_week_limit,2297,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_untranslated_granularity,2307,mocker,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_empty_granularity_list,2317,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_no_floats,2329,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanize,test_no_floats_multi_gran,2335,,Integração,Arrow + subsistema de locales: humanize seleciona e usa o locale.
+tests/test_arrow.py,TestArrowHumanizeTestsWithLocale,test_now,2346,,Integração,humanize com locale explícito (ru).
+tests/test_arrow.py,TestArrowHumanizeTestsWithLocale,test_seconds,2353,,Integração,humanize com locale explícito (ru).
+tests/test_arrow.py,TestArrowHumanizeTestsWithLocale,test_years,2359,,Integração,humanize com locale explícito (ru).
+tests/test_arrow.py,TestArrowDehumanize,test_now,2609,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_seconds,2625,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_minute,2641,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_minutes,2657,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_hour,2673,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_hours,2687,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_week,2701,locale_list_with_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_weeks,2715,locale_list_with_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_year,2729,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_years,2743,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_gt_than_10_years,2757,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_mixed_granularity,2771,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_mixed_granularity_hours,2787,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_mixed_granularity_day,2803,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_mixed_granularity_day_hour,2819,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_unsupported_locale,2836,,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_normalized_locale,2856,,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_require_relative_unit,2872,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_scrambled_input,2892,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_no_units_modified,2918,locale_list_no_weeks,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_slavic_locales,2933,slavic_locales,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowDehumanize,test_czech_slovak,2963,,Integração,Ida e volta humanize → dehumanize sobre vários locales.
+tests/test_arrow.py,TestArrowIsBetween,test_start_before_end,2992,,Unidade,Comparação de intervalos.
+tests/test_arrow.py,TestArrowIsBetween,test_exclusive_exclusive_bounds,2998,,Unidade,Comparação de intervalos.
+tests/test_arrow.py,TestArrowIsBetween,test_exclusive_exclusive_bounds_same_date,3004,,Unidade,Comparação de intervalos.
+tests/test_arrow.py,TestArrowIsBetween,test_inclusive_exclusive_bounds,3010,,Unidade,Comparação de intervalos.
+tests/test_arrow.py,TestArrowIsBetween,test_exclusive_inclusive_bounds,3016,,Unidade,Comparação de intervalos.
+tests/test_arrow.py,TestArrowIsBetween,test_inclusive_inclusive_bounds_same_date,3022,,Unidade,Comparação de intervalos.
+tests/test_arrow.py,TestArrowIsBetween,test_inclusive_inclusive_bounds_target_before_start,3028,,Unidade,Comparação de intervalos.
+tests/test_arrow.py,TestArrowIsBetween,test_type_error_exception,3034,,Unidade,Comparação de intervalos.
+tests/test_arrow.py,TestArrowIsBetween,test_value_error_exception,3050,,Unidade,Comparação de intervalos.
+tests/test_arrow.py,TestArrowUtil,test_get_datetime,3069,,Unidade,"Métodos auxiliares privados (_get_datetime, _get_tzinfo, _get_iteration_params)."
+tests/test_arrow.py,TestArrowUtil,test_get_tzinfo,3086,,Unidade,"Métodos auxiliares privados (_get_datetime, _get_tzinfo, _get_iteration_params)."
+tests/test_arrow.py,TestArrowUtil,test_get_iteration_params,3093,,Unidade,"Métodos auxiliares privados (_get_datetime, _get_tzinfo, _get_iteration_params)."
+tests/test_factory.py,TestGet,test_no_args,21,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_timestamp_one_arg_no_arg,26,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_none,32,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_struct_time,36,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_timestamp,42,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_expanded_timestamp,69,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_timestamp_with_tzinfo,81,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_arrow,92,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_datetime,98,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_date,103,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_tzinfo,109,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_dateparser_datetime,121,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_kwarg_tzinfo,129,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_kwarg_tzinfo_string,140,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_kwarg_normalize_whitespace,152,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_datetime_tzinfo_kwarg,171,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_arrow_tzinfo_kwarg,180,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_date_tzinfo_kwarg,189,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_iso_calendar_tzinfo_kwarg,199,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_iso_str,206,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_iso_calendar,211,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_other,239,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_bool,243,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_one_arg_decimal,250,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_two_args_datetime_tzinfo,257,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_two_args_datetime_tz_str,262,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_two_args_date_tzinfo,267,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_two_args_date_tz_str,272,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_two_args_datetime_other,277,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_two_args_date_other,281,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_two_args_str_str,285,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_two_args_str_tzinfo,290,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_two_args_twitter_format,297,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_two_args_str_list,304,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_two_args_unicode_unicode,309,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_two_args_other,314,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_three_args_with_tzinfo,318,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_three_args,326,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_full_kwargs,329,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_three_kwargs,340,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_tzinfo_string_kwargs,345,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_insufficient_kwargs,349,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_locale,356,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_locale_kwarg_only,366,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestGet,test_locale_with_tzinfo,370,,Sistema,Fluxo público completo: entrada em dezenas de formatos → parser/factory → Arrow.
+tests/test_factory.py,TestUtcNow,test_utcnow,377,,Sistema,Endpoint público factory.utcnow() ponta a ponta.
+tests/test_factory.py,TestNow,test_no_tz,386,,Sistema,Endpoint público factory.now() com e sem fuso.
+tests/test_factory.py,TestNow,test_tzinfo,389,,Sistema,Endpoint público factory.now() com e sem fuso.
+tests/test_factory.py,TestNow,test_tz_str,394,,Sistema,Endpoint público factory.now() com e sem fuso.
+tests/test_formatter.py,TestFormatterFormatToken,test_format,30,,Unidade,Tokens de formatação sobre um único componente.
+tests/test_formatter.py,TestFormatterFormatToken,test_year,37,,Unidade,Tokens de formatação sobre um único componente.
+tests/test_formatter.py,TestFormatterFormatToken,test_month,42,,Unidade,Tokens de formatação sobre um único componente.
+tests/test_formatter.py,TestFormatterFormatToken,test_day,49,,Unidade,Tokens de formatação sobre um único componente.
+tests/test_formatter.py,TestFormatterFormatToken,test_hour,61,,Unidade,Tokens de formatação sobre um único componente.
+tests/test_formatter.py,TestFormatterFormatToken,test_minute,83,,Unidade,Tokens de formatação sobre um único componente.
+tests/test_formatter.py,TestFormatterFormatToken,test_second,88,,Unidade,Tokens de formatação sobre um único componente.
+tests/test_formatter.py,TestFormatterFormatToken,test_sub_second,93,,Unidade,Tokens de formatação sobre um único componente.
+tests/test_formatter.py,TestFormatterFormatToken,test_timestamp,110,,Unidade,Tokens de formatação sobre um único componente.
+tests/test_formatter.py,TestFormatterFormatToken,test_timezone,120,,Unidade,Tokens de formatação sobre um único componente.
+tests/test_formatter.py,TestFormatterFormatToken,test_timezone_formatter,130,full_tz_name,Integração,Parametrizado sobre todas as zonas de zoneinfo/dateutil: valida a abreviação contra o banco real de fusos.
+tests/test_formatter.py,TestFormatterFormatToken,test_am_pm,140,,Unidade,Tokens de formatação sobre um único componente.
+tests/test_formatter.py,TestFormatterFormatToken,test_week,149,,Unidade,Tokens de formatação sobre um único componente.
+tests/test_formatter.py,TestFormatterFormatToken,test_nonsense,157,,Unidade,Tokens de formatação sobre um único componente.
+tests/test_formatter.py,TestFormatterFormatToken,test_escape,162,,Unidade,Tokens de formatação sobre um único componente.
+tests/test_formatter.py,TestFormatterBuiltinFormats,test_atom,214,,Unidade,"Formatos prontos (ATOM, RFC 822/2822/3339, RSS, W3C, ...) com saída esperada fixa."
+tests/test_formatter.py,TestFormatterBuiltinFormats,test_cookie,220,,Unidade,"Formatos prontos (ATOM, RFC 822/2822/3339, RSS, W3C, ...) com saída esperada fixa."
+tests/test_formatter.py,TestFormatterBuiltinFormats,test_rfc_822,226,,Unidade,"Formatos prontos (ATOM, RFC 822/2822/3339, RSS, W3C, ...) com saída esperada fixa."
+tests/test_formatter.py,TestFormatterBuiltinFormats,test_rfc_850,232,,Unidade,"Formatos prontos (ATOM, RFC 822/2822/3339, RSS, W3C, ...) com saída esperada fixa."
+tests/test_formatter.py,TestFormatterBuiltinFormats,test_rfc_1036,238,,Unidade,"Formatos prontos (ATOM, RFC 822/2822/3339, RSS, W3C, ...) com saída esperada fixa."
+tests/test_formatter.py,TestFormatterBuiltinFormats,test_rfc_1123,244,,Unidade,"Formatos prontos (ATOM, RFC 822/2822/3339, RSS, W3C, ...) com saída esperada fixa."
+tests/test_formatter.py,TestFormatterBuiltinFormats,test_rfc_2822,250,,Unidade,"Formatos prontos (ATOM, RFC 822/2822/3339, RSS, W3C, ...) com saída esperada fixa."
+tests/test_formatter.py,TestFormatterBuiltinFormats,test_rfc3339,256,,Unidade,"Formatos prontos (ATOM, RFC 822/2822/3339, RSS, W3C, ...) com saída esperada fixa."
+tests/test_formatter.py,TestFormatterBuiltinFormats,test_rfc3339_strict,262,,Unidade,"Formatos prontos (ATOM, RFC 822/2822/3339, RSS, W3C, ...) com saída esperada fixa."
+tests/test_formatter.py,TestFormatterBuiltinFormats,test_rss,268,,Unidade,"Formatos prontos (ATOM, RFC 822/2822/3339, RSS, W3C, ...) com saída esperada fixa."
+tests/test_formatter.py,TestFormatterBuiltinFormats,test_w3c,274,,Unidade,"Formatos prontos (ATOM, RFC 822/2822/3339, RSS, W3C, ...) com saída esperada fixa."
+tests/test_locales.py,TestLocaleValidation,test_locale_validation,10,,Sistema,"Varre todos os locales e valida a integridade global do catálogo (tamanhos de listas, entradas vazias, nomes duplicados)."
+tests/test_locales.py,TestLocaleValidation,test_locale_name_validation,35,,Sistema,"Varre todos os locales e valida a integridade global do catálogo (tamanhos de listas, entradas vazias, nomes duplicados)."
+tests/test_locales.py,TestLocaleValidation,test_duplicated_locale_name,44,,Sistema,"Varre todos os locales e valida a integridade global do catálogo (tamanhos de listas, entradas vazias, nomes duplicados)."
+tests/test_locales.py,TestModule,test_get_locale,52,mocker,Unidade,Funções do módulo locales com o mapa de locales substituído por dublês.
+tests/test_locales.py,TestModule,test_get_locale_by_class_name,73,mocker,Unidade,Funções do módulo locales com o mapa de locales substituído por dublês.
+tests/test_locales.py,TestModule,test_locales,89,,Unidade,Funções do módulo locales com o mapa de locales substituído por dublês.
+tests/test_locales.py,TestCustomLocale,test_custom_locale_subclass,94,,Integração,Registro e resolução de um locale customizado no mapa real (Locale + get_locale).
+tests/test_locales.py,TestEnglishLocale,test_describe,110,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestEnglishLocale,test_format_timeframe,114,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestEnglishLocale,test_format_relative_now,118,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestEnglishLocale,test_format_relative_past,123,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestEnglishLocale,test_format_relative_future,128,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestEnglishLocale,test_ordinal_number,133,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestEnglishLocale,test_meridian_invalid_token,164,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestItalianLocale,test_ordinal_number,172,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSpanishLocale,test_ordinal_number,178,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSpanishLocale,test_format_timeframe,181,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestFrenchLocale,test_ordinal_number,231,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestFrenchLocale,test_month_abbreviation,235,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestFrenchCanadianLocale,test_month_abbreviation,241,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestRussianLocale,test_singles_timeframe,247,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestRussianLocale,test_singles_relative,262,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestRussianLocale,test_plurals_timeframe,279,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestRussianLocale,test_plurals_relative,344,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestRussianLocale,test_plurals2,409,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestPolishLocale,test_plurals,432,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestIcelandicLocale,test_format_timeframe,484,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMalayalamLocale,test_format_timeframe,526,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMalayalamLocale,test_format_relative_now,530,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMalayalamLocale,test_format_relative_past,535,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMalayalamLocale,test_format_relative_future,539,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMalteseLocale,test_format_timeframe,546,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMalteseLocale,test_weekday,565,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestHindiLocale,test_format_timeframe,573,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestHindiLocale,test_format_relative_now,577,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestHindiLocale,test_format_relative_past,581,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestHindiLocale,test_format_relative_future,585,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestCzechLocale,test_format_timeframe,592,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestCzechLocale,test_format_relative_now,659,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestCzechLocale,test_format_relative_future,663,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestCzechLocale,test_format_relative_past,667,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSlovakLocale,test_format_timeframe,674,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSlovakLocale,test_format_relative_now,733,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSlovakLocale,test_format_relative_future,737,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSlovakLocale,test_format_relative_past,741,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestBulgarianLocale,test_plurals2,748,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMacedonianLocale,test_singles_mk,771,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMacedonianLocale,test_meridians_mk,780,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMacedonianLocale,test_describe_mk,786,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMacedonianLocale,test_relative_mk,802,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMacedonianLocale,test_plurals_mk,824,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMacedonianLocale,test_multi_describe_mk,887,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMacedonianLatinLocale,test_singles_mk,913,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMacedonianLatinLocale,test_meridians_mk,922,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMacedonianLatinLocale,test_describe_mk,928,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMacedonianLatinLocale,test_relative_mk,944,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMacedonianLatinLocale,test_plurals_mk,966,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMacedonianLatinLocale,test_multi_describe_mk,1029,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestHebrewLocale,test_couple_of_timeframe,1056,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestHebrewLocale,test_describe_multi,1102,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestAzerbaijaniLocale,test_singles_mk,1125,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestAzerbaijaniLocale,test_describe_mk,1134,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestAzerbaijaniLocale,test_relative_mk,1150,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestAzerbaijaniLocale,test_plurals_mk,1175,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMarathiLocale,test_dateCoreFunctionality,1195,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMarathiLocale,test_format_timeframe,1202,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMarathiLocale,test_format_relative_now,1206,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMarathiLocale,test_format_relative_past,1210,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMarathiLocale,test_format_relative_future,1214,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMarathiLocale,test_ordinal_number,1219,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestFinnishLocale,test_format_timeframe,1225,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestFinnishLocale,test_format_relative_now,1265,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestFinnishLocale,test_format_relative_past,1269,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestFinnishLocale,test_format_relative_future,1273,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestFinnishLocale,test_ordinal_number,1277,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestGeorgianLocale,test_format_timeframe,1283,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestGeorgianLocale,test_weekday,1329,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestGermanLocale,test_ordinal_number,1336,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestGermanLocale,test_define,1339,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestGermanLocale,test_weekday,1353,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestHungarianLocale,test_format_timeframe,1361,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestEsperantoLocale,test_format_timeframe,1410,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestEsperantoLocale,test_ordinal_number,1416,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLaotianLocale,test_year_full,1422,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLaotianLocale,test_year_abbreviation,1425,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLaotianLocale,test_format_relative_now,1428,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLaotianLocale,test_format_relative_past,1432,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLaotianLocale,test_format_relative_future,1440,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLaotianLocale,test_format_timeframe,1444,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLaotianLocale,test_weekday,1471,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestThaiLocale,test_year_full,1479,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestThaiLocale,test_year_abbreviation,1482,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestThaiLocale,test_format_relative_now,1485,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestThaiLocale,test_format_relative_past,1489,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestThaiLocale,test_format_relative_future,1497,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestThaiLocale,test_format_timeframe,1501,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestThaiLocale,test_weekday,1526,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestThaiLocale,test_ordinal_number,1533,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestBengaliLocale,test_ordinal_number,1542,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestRomanianLocale,test_timeframes,1557,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestRomanianLocale,test_relative_timeframes,1569,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestArabicLocale,test_timeframes,1591,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestFarsiLocale,test_timeframes,1627,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestFarsiLocale,test_weekday,1645,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNepaliLocale,test_format_timeframe,1655,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNepaliLocale,test_format_relative_now,1659,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNepaliLocale,test_format_relative_future,1663,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNepaliLocale,test_format_relative_past,1667,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestIndonesianLocale,test_timeframes,1674,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestIndonesianLocale,test_format_relative_now,1689,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestIndonesianLocale,test_format_relative_past,1692,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestIndonesianLocale,test_format_relative_future,1696,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTagalogLocale,test_singles_tl,1702,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTagalogLocale,test_meridians_tl,1711,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTagalogLocale,test_describe_tl,1717,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTagalogLocale,test_relative_tl,1753,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTagalogLocale,test_plurals_tl,1798,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTagalogLocale,test_multi_describe_tl,1861,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTagalogLocale,test_ordinal_number_tl,1884,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestCroatianLocale,test_format_timeframe,1898,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestCroatianLocale,test_weekday,1937,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSerbianLocale,test_format_timeframe,1945,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSerbianLocale,test_weekday,1984,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLatinLocale,test_format_timeframe,1992,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLatinLocale,test_weekday,2007,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLithuanianLocale,test_format_timeframe,2014,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLithuanianLocale,test_weekday,2032,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMalayLocale,test_format_timeframe,2040,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestMalayLocale,test_weekday,2055,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSamiLocale,test_format_timeframe,2062,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSamiLocale,test_weekday,2077,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestZuluLocale,test_format_timeframe,2084,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestZuluLocale,test_weekday,2130,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestAlbanianLocale,test_format_timeframe,2137,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestAlbanianLocale,test_weekday_and_month,2155,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestUrduLocale,test_format_timeframe,2167,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestUrduLocale,test_weekday_and_month,2185,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestEstonianLocale,test_format_timeframe,2197,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestPortugueseLocale,test_format_timeframe,2241,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLatvianLocale,test_format_timeframe,2259,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLatvianLocale,test_weekday,2278,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestBrazilianPortugueseLocale,test_format_timeframe,2286,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestHongKongLocale,test_format_timeframe,2305,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestHongKongLocale,test_format_relative_now,2337,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestHongKongLocale,test_format_relative_past,2340,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestHongKongLocale,test_format_relative_future,2356,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestChineseTWLocale,test_format_timeframe,2375,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestChineseTWLocale,test_format_relative_now,2407,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestChineseTWLocale,test_format_relative_past,2410,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestChineseTWLocale,test_format_relative_future,2426,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestChineseCNLocale,test_format_timeframe,2445,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestChineseCNLocale,test_format_relative_now,2477,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestChineseCNLocale,test_format_relative_past,2480,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestChineseCNLocale,test_format_relative_future,2496,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSwahiliLocale,test_format_timeframe,2515,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSwahiliLocale,test_format_relative_now,2538,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSwahiliLocale,test_format_relative_past,2542,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSwahiliLocale,test_format_relative_future,2546,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestKoreanLocale,test_format_timeframe,2553,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestKoreanLocale,test_format_relative,2570,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestKoreanLocale,test_ordinal_number,2610,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestDutchLocale,test_plurals,2629,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestJapaneseLocale,test_format_timeframe,2649,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSwedishLocale,test_plurals,2669,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestOdiaLocale,test_ordinal_number,2689,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestOdiaLocale,test_format_timeframe,2701,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestOdiaLocale,test_format_relative_now,2705,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestOdiaLocale,test_format_relative_past,2709,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestOdiaLocale,test_format_relative_future,2713,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTurkishLocale,test_singles_mk,2720,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTurkishLocale,test_meridians_mk,2729,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTurkishLocale,test_describe_mk,2735,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTurkishLocale,test_relative_mk,2751,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTurkishLocale,test_plurals_mk,2776,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLuxembourgishLocale,test_ordinal_number,2796,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLuxembourgishLocale,test_define,2799,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestLuxembourgishLocale,test_weekday,2813,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTamilLocale,test_format_timeframe,2821,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTamilLocale,test_ordinal_number,2838,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTamilLocale,test_format_relative_now,2845,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTamilLocale,test_format_relative_past,2849,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTamilLocale,test_format_relative_future,2853,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestTamilLocale,test_weekday,2857,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSinhalaLocale,test_format_timeframe,2865,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSinhalaLocale,test_describe_si,2911,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSinhalaLocale,test_format_relative_now,2937,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSinhalaLocale,test_format_relative_future,2941,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSinhalaLocale,test_format_relative_past,2946,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestSinhalaLocale,test_weekday,2951,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestKazakhLocale,test_singles_mk,2959,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestKazakhLocale,test_describe_mk,2968,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestKazakhLocale,test_relative_mk,2984,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestKazakhLocale,test_plurals_mk,3005,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNorwegianLocale,test_describe,3024,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNorwegianLocale,test_plurals,3028,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNorwegianLocale,test_ordinal_number,3045,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNorwegianLocale,test_format_timeframe,3049,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNorwegianLocale,test_format_relative_now,3053,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNorwegianLocale,test_format_relative_past,3058,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNorwegianLocale,test_format_relative_future,3063,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNorwegianLocale,test_weekday,3068,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNewNorwegianLocale,test_describe,3076,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNewNorwegianLocale,test_plurals,3080,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNewNorwegianLocale,test_ordinal_number,3097,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNewNorwegianLocale,test_format_timeframe,3101,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNewNorwegianLocale,test_format_relative_now,3105,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNewNorwegianLocale,test_format_relative_past,3110,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNewNorwegianLocale,test_format_relative_future,3115,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestNewNorwegianLocale,test_weekday,3120,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestDanishLocale,test_describe,3128,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestDanishLocale,test_plurals,3132,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestDanishLocale,test_ordinal_number,3149,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestDanishLocale,test_format_timeframe,3153,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestDanishLocale,test_format_relative_now,3157,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestDanishLocale,test_format_relative_past,3162,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestDanishLocale,test_format_relative_future,3167,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestDanishLocale,test_weekday,3172,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestAmharicLocale,test_format_timeframe,3180,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestAmharicLocale,test_describe_am,3218,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestAmharicLocale,test_format_relative_now,3229,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestAmharicLocale,test_ordinal_number,3233,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestAmharicLocale,test_format_relative_future,3236,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestAmharicLocale,test_format_relative_past,3241,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestAmharicLocale,test_weekday,3246,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestArmenianLocale,test_describe,3254,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestArmenianLocale,test_meridians_hy,3258,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestArmenianLocale,test_format_timeframe,3264,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestArmenianLocale,test_weekday,3305,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestUzbekLocale,test_singles_mk,3313,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestUzbekLocale,test_describe_mk,3322,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestUzbekLocale,test_relative_mk,3342,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestUzbekLocale,test_plurals_mk,3373,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestGreekLocale,test_format_relative_future,3392,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestGreekLocale,test_month_abbreviation,3397,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_locales.py,TestGreekLocale,test_format_timeframe,3400,,Unidade,"Testa um único locale isoladamente (describe, _format_timeframe, _format_relative, plurais, meses e dias)."
+tests/test_parser.py,TestDateTimeParser,test_parse_multiformat,24,mocker,Unidade,"_parse_multiformat, _parse_token e cache; colaboradores internos substituídos por mocker."
+tests/test_parser.py,TestDateTimeParser,test_parse_multiformat_all_fail,46,mocker,Unidade,"_parse_multiformat, _parse_token e cache; colaboradores internos substituídos por mocker."
+tests/test_parser.py,TestDateTimeParser,test_parse_multiformat_unself_expected_fail,64,mocker,Unidade,"_parse_multiformat, _parse_token e cache; colaboradores internos substituídos por mocker."
+tests/test_parser.py,TestDateTimeParser,test_parse_token_nonsense,78,,Unidade,"_parse_multiformat, _parse_token e cache; colaboradores internos substituídos por mocker."
+tests/test_parser.py,TestDateTimeParser,test_parse_token_invalid_meridians,83,,Unidade,"_parse_multiformat, _parse_token e cache; colaboradores internos substituídos por mocker."
+tests/test_parser.py,TestDateTimeParser,test_parser_no_caching,90,mocker,Unidade,"_parse_multiformat, _parse_token e cache; colaboradores internos substituídos por mocker."
+tests/test_parser.py,TestDateTimeParser,test_parser_1_line_caching,99,mocker,Unidade,"_parse_multiformat, _parse_token e cache; colaboradores internos substituídos por mocker."
+tests/test_parser.py,TestDateTimeParser,test_parser_multiple_line_caching,118,mocker,Unidade,"_parse_multiformat, _parse_token e cache; colaboradores internos substituídos por mocker."
+tests/test_parser.py,TestDateTimeParser,test_YY_and_YYYY_format_list,141,,Unidade,"_parse_multiformat, _parse_token e cache; colaboradores internos substituídos por mocker."
+tests/test_parser.py,TestDateTimeParser,test_timestamp_format_list,157,,Unidade,"_parse_multiformat, _parse_token e cache; colaboradores internos substituídos por mocker."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_list,170,mocker,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_unrecognized_token,181,mocker,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_parse_no_match,190,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_separators,194,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_numbers,198,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_am,205,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_year_two_digit,209,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_timestamp,215,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_negative_timestamp,252,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_expanded_timestamp,265,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_names,293,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_pm,299,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_tz_hours_only,316,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_tz_zz,321,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_tz_name_zzz,326,full_tz_name,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_subsecond,343,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_subsecond_rounding,382,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_subsecond_rounding_overflow,408,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_long_year,433,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_with_extra_words_at_start_and_end_invalid,443,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_with_extra_words_at_start_and_end_valid,460,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_with_punctuation_fences,503,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_with_leading_and_trailing_whitespace,525,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_YYYY_DDDD,540,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_YYYY_DDD,548,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_YYYY_MM_DDDD,557,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_DDD_only,562,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_DDDD_only,566,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_ddd_and_dddd,570,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_ddd_and_dddd_ignore_case,637,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_ddd_and_dddd_then_format,645,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_HH_24,684,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_W,719,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserParse,test_parse_normalize_whitespace,755,,Unidade,"parse() com formatos, tokens, timestamps, arredondamento, pontuação, espaços e erros."
+tests/test_parser.py,TestDateTimeParserRegex,test_format_year,785,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_format_month,788,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_format_day,791,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_format_hour,794,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_format_minute,797,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_format_second,800,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_format_subsecond,803,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_format_tz,813,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_format_am_pm,816,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_format_timestamp,819,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_format_timestamp_milli,822,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_escape,825,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_month_names,830,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_month_abbreviations,839,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_digits,848,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_tz,860,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_timestamp,877,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_timestamp_milli,886,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserRegex,test_time,894,,Unidade,Regex de tokens (_FORMAT_RE).
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY,918,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_DDDD,921,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_DDDD_HH_mm_ssZ,945,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM_DDDD,954,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM,958,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM_DD,964,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM_DDTHH_mmZ,970,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM_DDTHH_mm,975,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM_DDTHH,978,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM_DDTHHZ,981,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM_DDTHH_mm_ssZ,986,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM_DDTHH_mm_ss,991,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM_DD_HH_mmZ,996,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM_DD_HH_mm,1001,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM_DD_HH,1004,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_invalid_time,1007,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM_DD_HH_mm_ssZ,1017,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM_DD_HH_mm_ss,1022,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM_DDTHH_mm_ss_S,1027,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_YYYY_MM_DDTHH_mm_ss_SZ,1061,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_W,1086,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_invalid_Z,1099,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_parse_subsecond,1121,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_gnu_date,1144,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_isoformat,1156,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_parse_iso_normalize_whitespace,1161,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_parse_iso_with_leading_and_trailing_whitespace,1176,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_parse_iso_with_extra_words_at_start_and_end_invalid,1212,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_iso8601_basic_format,1238,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestDateTimeParserISO,test_midnight_end_day,1281,,Unidade,parse_iso() e variantes ISO.
+tests/test_parser.py,TestTzinfoParser,test_parse_local,1316,,Integração,Resolução de nomes de fuso contra o banco real de timezones (zoneinfo/dateutil).
+tests/test_parser.py,TestTzinfoParser,test_parse_utc,1321,,Integração,Resolução de nomes de fuso contra o banco real de timezones (zoneinfo/dateutil).
+tests/test_parser.py,TestTzinfoParser,test_parse_utc_withoffset,1325,,Integração,Resolução de nomes de fuso contra o banco real de timezones (zoneinfo/dateutil).
+tests/test_parser.py,TestTzinfoParser,test_parse_iso,1333,,Integração,Resolução de nomes de fuso contra o banco real de timezones (zoneinfo/dateutil).
+tests/test_parser.py,TestTzinfoParser,test_parse_str,1349,,Integração,Resolução de nomes de fuso contra o banco real de timezones (zoneinfo/dateutil).
+tests/test_parser.py,TestTzinfoParser,test_parse_fails,1352,,Integração,Resolução de nomes de fuso contra o banco real de timezones (zoneinfo/dateutil).
+tests/test_parser.py,TestDateTimeParserMonthName,test_shortmonth_capitalized,1359,,Unidade,Nomes de meses.
+tests/test_parser.py,TestDateTimeParserMonthName,test_shortmonth_allupper,1362,,Unidade,Nomes de meses.
+tests/test_parser.py,TestDateTimeParserMonthName,test_shortmonth_alllower,1365,,Unidade,Nomes de meses.
+tests/test_parser.py,TestDateTimeParserMonthName,test_month_capitalized,1368,,Unidade,Nomes de meses.
+tests/test_parser.py,TestDateTimeParserMonthName,test_month_allupper,1373,,Unidade,Nomes de meses.
+tests/test_parser.py,TestDateTimeParserMonthName,test_month_alllower,1378,,Unidade,Nomes de meses.
+tests/test_parser.py,TestDateTimeParserMonthName,test_localized_month_name,1383,,Unidade,Nomes de meses.
+tests/test_parser.py,TestDateTimeParserMonthName,test_localized_month_abbreviation,1388,,Unidade,Nomes de meses.
+tests/test_parser.py,TestDateTimeParserMeridians,test_meridians_lowercase,1396,,Unidade,Indicadores AM/PM.
+tests/test_parser.py,TestDateTimeParserMeridians,test_meridians_capitalized,1405,,Unidade,Indicadores AM/PM.
+tests/test_parser.py,TestDateTimeParserMeridians,test_localized_meridians_lowercase,1414,,Unidade,Indicadores AM/PM.
+tests/test_parser.py,TestDateTimeParserMeridians,test_localized_meridians_capitalized,1424,,Unidade,Indicadores AM/PM.
+tests/test_parser.py,TestDateTimeParserMeridians,test_es_meridians,1435,,Unidade,Indicadores AM/PM.
+tests/test_parser.py,TestDateTimeParserMeridians,test_fr_meridians,1447,,Unidade,Indicadores AM/PM.
+tests/test_parser.py,TestDateTimeParserMonthOrdinalDay,test_english,1457,,Unidade,Dia ordinal do mês (Do).
+tests/test_parser.py,TestDateTimeParserMonthOrdinalDay,test_italian,1494,,Unidade,Dia ordinal do mês (Do).
+tests/test_parser.py,TestDateTimeParserMonthOrdinalDay,test_spanish,1501,,Unidade,Dia ordinal do mês (Do).
+tests/test_parser.py,TestDateTimeParserMonthOrdinalDay,test_french,1506,,Unidade,Dia ordinal do mês (Do).
+tests/test_parser.py,TestDateTimeParserSearchDate,test_parse_search,1524,,Unidade,Busca de data em texto livre.
+tests/test_parser.py,TestDateTimeParserSearchDate,test_parse_search_with_numbers,1529,,Unidade,Busca de data em texto livre.
+tests/test_parser.py,TestDateTimeParserSearchDate,test_parse_search_with_names,1538,,Unidade,Busca de data em texto livre.
+tests/test_parser.py,TestDateTimeParserSearchDate,test_parse_search_locale_with_names,1543,,Unidade,Busca de data em texto livre.
+tests/test_parser.py,TestDateTimeParserSearchDate,test_parse_search_fails,1554,,Unidade,Busca de data em texto livre.
+tests/test_parser.py,TestDateTimeParserSearchDate,test_escape,1558,,Unidade,Busca de data em texto livre.
+tests/test_parser.py,TestFuzzInput,test_no_match_group,1594,,Unidade,Regressões de entradas malformadas que não devem estourar exceções inesperadas.
+tests/test_parser.py,TestFuzzInput,test_regex_module_error,1602,,Unidade,Regressões de entradas malformadas que não devem estourar exceções inesperadas.
+tests/test_util.py,TestUtil,test_next_weekday,10,,Unidade,"next_weekday, is_timestamp, validate_ordinal, normalize_timestamp e iso_to_gregorian: funções puras, sem colaboradores."
+tests/test_util.py,TestUtil,test_is_timestamp,39,,Unidade,"next_weekday, is_timestamp, validate_ordinal, normalize_timestamp e iso_to_gregorian: funções puras, sem colaboradores."
+tests/test_util.py,TestUtil,test_validate_ordinal,59,,Unidade,"next_weekday, is_timestamp, validate_ordinal, normalize_timestamp e iso_to_gregorian: funções puras, sem colaboradores."
+tests/test_util.py,TestUtil,test_normalize_timestamp,116,,Unidade,"next_weekday, is_timestamp, validate_ordinal, normalize_timestamp e iso_to_gregorian: funções puras, sem colaboradores."
+tests/test_util.py,TestUtil,test_iso_gregorian,128,,Unidade,"next_weekday, is_timestamp, validate_ordinal, normalize_timestamp e iso_to_gregorian: funções puras, sem colaboradores."

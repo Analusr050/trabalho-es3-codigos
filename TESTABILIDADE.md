@@ -332,7 +332,7 @@ determinístico, pois o instante e o fuso são explícitos.
    passando sem alteração, pois o relógio padrão é o mesmo.
 4. Conferir a cobertura: a execução completa deve continuar acima do limite de 99 % do projeto, e
    os novos branches (relógio aware/naive, `now` com e sem fuso) devem ser exercitados. A linha de
-   base da Etapa 3 é 1.902 testes, C0 99,91 % e C1 100 %.
+   base da Etapa 3 é 1.865 testes, C0 99,91 % e C1 100 %.
 5. Verificar explicitamente os testes de DST/`fold` já existentes em `tests/test_arrow.py`
    (`TestArrowFalsePositiveDst`, `TestArrowShift`), que exercitam horários ambíguos e imaginários.
 

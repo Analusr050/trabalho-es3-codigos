@@ -24,17 +24,21 @@ Contagem por **métodos de teste** (cada método parametrizado pode gerar vária
 exemplo, os testes de fuso são parametrizados sobre centenas de zonas, o que amplia bastante o
 número executado pelo pytest).
 
+**Versão de referência:** tag `1.4.0` (commit `2c1f518`). Uma versão anterior deste documento
+trazia 708 métodos; a diferença de 39 vinha de testes de locale que existem apenas na branch
+`master`, posterior à 1.4.0.
+
 | Arquivo | Unidade | Integração | Sistema | Total |
 |---|---:|---:|---:|---:|
 | `tests/test_api.py` | 3 | 1 | 0 | 4 |
 | `tests/test_arrow.py` | 165 | 60 | 0 | 225 |
 | `tests/test_factory.py` | 0 | 0 | 49 | 49 |
 | `tests/test_formatter.py` | 25 | 1 | 0 | 26 |
-| `tests/test_locales.py` | 270 | 1 | 3 | 274 |
+| `tests/test_locales.py` | 231 | 1 | 3 | 235 |
 | `tests/test_parser.py` | 119 | 6 | 0 | 125 |
 | `tests/test_util.py` | 5 | 0 | 0 | 5 |
-| **Total** | **587** | **69** | **52** | **708** |
-| **Proporção** | **82,9 %** | **9,7 %** | **7,3 %** | 100 % |
+| **Total** | **548** | **69** | **52** | **669** |
+| **Proporção** | **81,9 %** | **10,3 %** | **7,8 %** | 100 % |
 
 A base é larga e concentra a maior parte dos testes em unidades, o que é coerente com uma
 biblioteca de utilitários: a maior parte dos comportamentos é determinística e testável sem
@@ -95,7 +99,7 @@ infraestrutura. O topo é pequeno porque “sistema” aqui significa apenas o f
 
 | Classe | Testes | Nível | Justificativa |
 |---|---:|---|---|
-| 79 classes `Test<Idioma>Locale` (English, Portuguese, Russian, Czech, Thai, ...) | 267 | Unidade | Cada classe testa **um** locale isoladamente (`describe`, `_format_timeframe`, `_format_relative`, plurais, meses, dias). |
+| 67 classes `Test<Idioma>Locale` (English, Portuguese, Russian, Czech, Thai, ...) | 228 | Unidade | Cada classe testa **um** locale isoladamente (`describe`, `_format_timeframe`, `_format_relative`, plurais, meses, dias). |
 | `TestModule.test_get_locale`, `test_get_locale_by_class_name`, `test_locales` | 3 | Unidade | Funções do módulo `locales`, com o mapa de locales substituído por dublês. |
 | `TestCustomLocale.test_custom_locale_subclass` | 1 | Integração | Registro e resolução de um locale customizado no mapa real (`Locale` + `get_locale`). |
 | `TestLocaleValidation` (3 métodos) | 3 | Sistema | Varre **todos** os locales do sistema e valida integridade global (tamanhos de listas, entradas vazias, nomes duplicados). Falha aqui indica inconsistência do catálogo como um todo. |
@@ -153,11 +157,11 @@ infraestrutura. O topo é pequeno porque “sistema” aqui significa apenas o f
 ## 5. Leitura da pirâmide
 
 ```
-        /\        Sistema     52  ( 7,3 %)  fluxo da API pública e validação global
+        /\        Sistema     52  ( 7,8 %)  fluxo da API pública e validação global
        /  \
-      /----\      Integração  69  ( 9,7 %)  Arrow↔locales, Parser↔Formatter, tz DB, libs externas
+      /----\      Integração  69  (10,3 %)  Arrow↔locales, Parser↔Formatter, tz DB, libs externas
      /      \
-    /--------\    Unidade    587  (82,9 %)  classes e funções isoladas
+    /--------\    Unidade    548  (81,9 %)  classes e funções isoladas
 ```
 
 - A distribuição tem **base larga**, como recomenda a pirâmide: a maioria dos defeitos pode ser

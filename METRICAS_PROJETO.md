@@ -201,4 +201,5 @@ Os demais métodos com CC entre 6 e 10 (17 métodos) e todos os 146 valores indi
 - **Sobrecargas excluídas:** `ArrowFactory.get` tem 4 stubs `@overload` e `Arrow.__sub__` tem 2;
   contá-los inflaria artificialmente o número de métodos e o LCOM. Apenas o corpo concreto de cada
   método foi analisado.
-- **Versão analisada:** código atual do repositório, Python 3.14.10.
+- **Versão analisada:** código da tag `1.4.0` (commit `2c1f518`); as métricas são estáticas
+  (AST), portanto independentes do interpretador usado.
